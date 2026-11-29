@@ -11,6 +11,7 @@ export const runtime = "nodejs";
 export function GET(): Response {
   const body =
     `google.com, ${siteConfig.adsensePublisherId}, DIRECT, f08c47fec0942fa0\n` +
+    `google.com, pub-3559451187289773, DIRECT, f08c47fec0942fa0\n` +
     `facebook.com, ${siteConfig.facebookPublisherId}, DIRECT, c3e20eee3f780d68\n`;
   return new Response(body, {
     headers: {
