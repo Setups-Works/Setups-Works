@@ -21,6 +21,7 @@ export type Art =
   | { kind: "phones"; shots: string[] }
   | { kind: "shot"; image: string }
   | { kind: "logo"; image: string }
+  | { kind: "photo"; image: string }
   | { kind: "stats"; items: [string, string][] };
 
 export type Card = {
@@ -55,6 +56,7 @@ export const cards: Record<string, Card> = {
   "/services": light("HOW WE CAN HELP", ["Services for", "your business"], serviceFan, [`${services.length} services`, blue], ["one team", rust]),
   "/projects": light("CLIENT WORK", ["Every business", "has its own story"], projectFan, ["projects", blue], ["clients", rust]),
   "/team": light("OUR TEAM", ["The people", "behind the work"], peopleFan, ["founders", blue], ["builders", rust]),
+  "/about/nitheesh-rajendran": panel("FOUNDER AND CEO", ["Nitheesh", "Rajendran"], "#1d1d1f", "rings", { kind: "photo", image: "/founder-portrait.jpg" }, ["founder", blue], ["developer", rust]),
   "/about": { eyebrow: "OUR STORY", title: ["We make products,", "and we build yours"], art: { kind: "stats", items: stats }, tags: [["products", blue], ["services", rust]] },
   "/start-project": panel("START A PROJECT", ["Tell us what", "you are building"], blue, "rings", { kind: "tiles", icon: "send" }, ["quotation", rust], ["your idea", "#16161a"]),
   "/contact": panel("GET IN TOUCH", ["Write to us", email], "#c2144f", "rings", { kind: "tiles", icon: "send" }, ["Hello", blue]),

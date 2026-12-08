@@ -1,0 +1,60 @@
+/* Founder profile: the service art panel with a tilted photo card */
+.service-art.founder-panel { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 3rem; padding: 4rem; }
+.founder-copy { position: relative; z-index: 1; min-width: 0; padding-left: 3rem; }
+.founder-copy h1 { font-size: 8rem; }
+.founder-actions { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 3rem; }
+.founder-art { position: relative; z-index: 1; display: grid; place-items: center; padding: 2rem 0; }
+.founder-card { position: relative; width: 38rem; max-width: 80%; rotate: 3deg; }
+.founder-photo { margin: 0; padding: 1.4rem 1.4rem 2.2rem; border-radius: 2.4rem; background: #fff; color: var(--ink); box-shadow: 0 3rem 6rem rgb(0 0 0 / 0.4); }
+.founder-photo img { display: block; width: 100%; height: auto; border-radius: 1.4rem; }
+.founder-photo figcaption { display: grid; gap: 0.2rem; padding: 1.8rem 0.8rem 0; font-size: max(2rem, 16px); }
+.founder-photo small { color: #777; font-size: max(1.35rem, 13px); }
+.founder-art .chip { white-space: nowrap; }
+.founder-more { text-align: center; }
+.founder-aka { margin-bottom: 3rem; color: #555; }
+.founder-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
+.founder-links a { display: inline-flex; gap: 0.8rem; padding: 1.5rem 2.4rem; border-radius: 99px; background: #fff; font-weight: 600; transition: background-color 0.2s, color 0.2s; }
+.founder-links a:hover { background: var(--ink); color: #fff; }
+
+@media (max-width: 767px) {
+  .service-art.founder-panel { grid-template-columns: minmax(0, 1fr); padding: 1.2rem; }
+  .founder-copy { padding: 3rem 1.4rem 0; }
+  .founder-copy h1 { font-size: 5.6rem; }
+  .founder-art { padding: 1rem 0 3rem; }
+  .founder-card { width: 33rem; max-width: 76%; }
+}
+
+/* facts, story, quote, skills, education, films and podcast */
+.founder-facts dl { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2rem; margin: 0; }
+.founder-facts dl > div { padding: 3rem; border-radius: 2rem; background: #fff; }
+.founder-facts dt { color: #888; font-weight: 600; font-size: max(1.2rem, 11px); letter-spacing: 0.2em; text-transform: uppercase; }
+.founder-facts dd { margin: 1.2rem 0 0; font-weight: 700; font-size: max(1.9rem, 16px); line-height: 1.4; }
+.founder-story .svc-card p + p { margin-top: 1.4rem; }
+.founder-story blockquote { margin: 2.4rem 0 0; padding: 2rem 2.4rem; border-radius: 1.6rem; background: rgb(255 255 255 / 0.16); font-weight: 600; line-height: 1.5; }
+.service-art.founder-quote { display: block; aspect-ratio: auto; margin: 0; padding: 8rem 6rem; border-radius: 2.4rem; background-color: #1f26f0; color: #fff; text-align: center; }
+.founder-quote blockquote { max-width: 90rem; margin: 0 auto; font-weight: 700; font-size: max(3.6rem, 22px); line-height: 1.3; letter-spacing: -0.02em; }
+.founder-quote figcaption { margin-top: 3rem; opacity: 0.85; }
+.founder-skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.founder-skill-grid article { padding: 3rem; border-radius: 2.4rem; background: #fff; }
+.founder-skill-grid i { display: grid; place-items: center; width: 6rem; height: 6rem; min-width: 40px; min-height: 40px; border-radius: 1.6rem; color: #fff; font-size: max(2.8rem, 20px); rotate: -6deg; }
+.founder-skill-grid h3 { margin: 2.4rem 0 1.6rem; font-size: max(2.6rem, 19px); }
+.service-art.founder-study, .service-art.founder-pod { display: grid; justify-items: start; gap: 1.4rem; aspect-ratio: auto; margin-top: 2rem; padding: 5rem; border-radius: 2.4rem; color: #fff; }
+.service-art.founder-study { background-color: #1f4a36; }
+.founder-study h3, .founder-pod h3 { font-size: max(3.4rem, 22px); }
+.founder-study a { font-weight: 700; text-decoration: underline; text-underline-offset: 0.4rem; }
+.founder-films { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.service-art.founder-film { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 1.4rem; aspect-ratio: auto; min-height: 52rem; padding: 4rem; border-radius: 2.4rem; background-color: #26262b; color: #fff; }
+.service-art.founder-film.art-blocks { background-color: #8d1236; }
+.founder-film h3 { font-size: max(4.6rem, 28px); line-height: 1.05; }
+.founder-film p:not(.eyebrow) { max-width: 50rem; opacity: 0.9; line-height: 1.55; }
+.founder-film small { padding: 0.6rem 1.4rem; border-radius: 99px; background: rgb(255 255 255 / 0.18); font-size: max(1.3rem, 12px); }
+.service-art.founder-pod { background-color: #c2440c; }
+.founder-pod div { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+
+@media (max-width: 767px) {
+  .founder-facts dl, .founder-films, .founder-skill-grid { grid-template-columns: minmax(0, 1fr); }
+  .service-art.founder-quote { padding: 6rem 2.4rem; }
+  .service-art.founder-study, .service-art.founder-pod, .service-art.founder-film { padding: 3rem 2.4rem; }
+  .service-art.founder-film { min-height: 44rem; }
+}
+.founder-skills .svc-head, .founder-media .svc-head { margin-bottom: 6rem; }

@@ -15,6 +15,8 @@ export type FanCard = {
   color: string;
   /** without a logo the card shows a stack icon (the "see all" card) */
   logo?: string;
+  /** an initial or icon to show instead of a logo */
+  art?: ReactNode;
   /** what clicking the front card opens */
   href: string;
   /** the button on the front card */
@@ -120,7 +122,7 @@ export function CardFan({ id, light, tag, lines, intro, cursors, cards, heading 
             return (
               <motion.div
                 key={c.key}
-                className={`apps-card${slot ? "" : " front"}${c.logo ? "" : " all"}`}
+                className={`apps-card${slot ? "" : " front"}${c.logo || c.art ? "" : " all"}`}
                 style={{ background: c.color, zIndex: 5 - far }}
                 initial={{ x: "0rem", y: "40rem", rotate: 0, scale: 0.8, opacity: 0 }}
                 animate={shown ? { x: `${at * 25.5 - Math.sign(at) * Math.max(away - 1, 0) * 3}rem`, y: `${away * away * 1.5 + away * 3}rem`, rotate: at * 5, scale: 1 - away * 0.03, opacity: 1 } : undefined}
@@ -128,7 +130,7 @@ export function CardFan({ id, light, tag, lines, intro, cursors, cards, heading 
               >
                 <h3>{c.name}</h3>
                 <small>{c.label}</small>
-                <span className="apps-art">{c.logo ? <img src={c.logo} alt="" /> : <Icon name="layers" />}</span>
+                <span className="apps-art">{c.logo ? <img src={c.logo} alt="" /> : c.art ?? <Icon name="layers" />}</span>
                 {slot === 0 ? (
                   <>
                     <AppLink className="apps-hit" href={c.href} aria-label={`About ${c.name}`} />

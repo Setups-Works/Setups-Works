@@ -1,6 +1,7 @@
 // Page tags and schema.org data, in one place so every page says the same things about the company.
 import type { Metadata } from "next";
 import { company, founder } from "@/data/company";
+import { birthPlace, education, films, knowsAbout, languages, profilePath, skillGroups, titles } from "@/data/founder";
 import { people } from "@/data/people";
 import { services } from "@/data/services";
 import { cardImage } from "@/lib/og-cards";
@@ -24,12 +25,13 @@ export function JsonLd({ nodes }: { nodes: Node[] }) {
 }
 
 /** Title, description, canonical address and share tags for one page. */
-export function pageMetadata({ title, description, path, keywords, article }: {
+export function pageMetadata({ title, description, path, keywords, article, profile }: {
   title: string;
   description: string;
   path: string;
   keywords?: string[];
   article?: { publishedTime: string; authors: string[] };
+  profile?: { firstName: string; lastName: string; username: string };
 }): Metadata {
   // search results cut titles near 60 characters, so long ones go without the company name
   const branded = `${title} — ${brand}`;
@@ -40,7 +42,7 @@ export function pageMetadata({ title, description, path, keywords, article }: {
     description,
     keywords,
     alternates: { canonical: path },
-    openGraph: { siteName: brand, locale: "en_IN", title: full, description, url: path, images, ...(article ? { type: "article" as const, ...article } : { type: "website" as const }) },
+    openGraph: { siteName: brand, locale: "en_IN", title: full, description, url: path, images, ...(article ? { type: "article" as const, ...article } : profile ? { type: "profile" as const, ...profile } : { type: "website" as const }) },
     twitter: { card: "summary_large_image", title: full, description, images },
   };
 }
@@ -117,14 +119,26 @@ export const listNode = (name: string, items: [name: string, path: string][]): N
 /** Everyone on the team page; the founder has a fuller entry of their own. */
 export const teamNodes = (): Node[] => [
   founderNode(),
-  ...people.filter((p) => p.name !== founder.name).map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.role, description: p.bio, worksFor: { "@id": ids.org } })),
+  ...people.filter((p) => p.name !== founder.name).map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.role, description: p.bio, knowsAbout: p.skills, worksFor: { "@id": ids.org } })),
 ];
 
 export function founderNode(): Node {
   const person = people.find((p) => p.name === founder.name)!;
   return {
-    "@type": "Person", "@id": ids.founder, name: founder.name, alternateName: founder.alternateName, jobTitle: person.role, description: person.bio,
-    url: `${siteUrl}/team`, image: `${siteUrl}${person.photo}`, worksFor: { "@id": ids.org },
+    "@type": "Person", "@id": ids.founder, name: founder.name, alternateName: founder.alternateName, jobTitle: [person.role, ...titles], description: person.bio,
+    birthPlace: { "@type": "Place", name: birthPlace }, knowsLanguage: languages,
+    hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: `${education.degree}, ${education.field}`, recognizedBy: { "@type": "CollegeOrUniversity", name: founder.alumniOf.name } },
+    url: `${siteUrl}${profilePath}`, mainEntityOfPage: `${siteUrl}${profilePath}`, givenName: "Nitheesh", familyName: "Rajendran", worksFor: { "@id": ids.org },
+    image: { "@type": "ImageObject", url: `${siteUrl}/founder-portrait.jpg`, width: 530, height: 640, caption: `${founder.name}, ${person.role} of ${brand}` },
+    homeLocation: { "@type": "Place", name: person.place, address: { "@type": "PostalAddress", addressRegion: company.address.region, addressCountry: company.address.country } },
+    knowsAbout: [...knowsAbout, ...skillGroups.flatMap(([, items]) => items)],
     alumniOf: { "@type": "CollegeOrUniversity", ...founder.alumniOf }, sameAs: founder.sameAs,
   };
 }
+
+/** The founder's short films, each pointing back to the same person. */
+export const filmNodes = (): Node[] =>
+  films.map((f) => ({
+    "@type": "Movie", name: f.title, url: f.url, sameAs: f.url, description: f.text, genre: f.format,
+    ...(f.year ? { dateCreated: f.year } : {}), director: { "@id": ids.founder }, author: { "@id": ids.founder },
+  }));

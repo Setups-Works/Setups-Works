@@ -55,3 +55,22 @@
   .legal > nav a { background: #fff; }
   .prose h1 { font-size: 3.8rem; }
 }
+
+/* team: a row of coloured cards, one per person, with the next one peeking in */
+.team-row { display: flex; gap: 2rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 2.4rem; }
+.team-row::-webkit-scrollbar { display: none; }
+.service-art.team-note { position: relative; display: flex; flex: 0 0 68%; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 1.8rem; aspect-ratio: auto; min-height: 62rem; padding: 5rem; border-radius: 2.4rem; color: #fff; scroll-snap-align: center; }
+.team-note::before { content: ""; position: absolute; inset: 0; background: linear-gradient(35deg, var(--panel-color) 45%, transparent 90%); }
+.team-note > * { position: relative; }
+.team-note .team-tile { position: absolute; right: 5rem; top: 4rem; display: grid; place-items: center; overflow: hidden; width: 22rem; height: 22rem; border-radius: 5rem; background: #fff; font-weight: 700; font-size: 11rem; box-shadow: 0 3rem 5rem rgb(0 0 0 / 0.35); rotate: 6deg; }
+.team-tile img { width: 100%; height: 100%; object-fit: cover; }
+.team-note h2 { font-size: max(5.4rem, 30px); line-height: 1.05; letter-spacing: -0.03em; }
+.team-bio { max-width: 56rem; opacity: 0.9; line-height: 1.6; }
+.team-note .tags li { background: rgb(255 255 255 / 0.18); color: #fff; }
+.team-steps { display: flex; justify-content: center; gap: 1.2rem; margin-top: 2.4rem; }
+.team-steps button { display: grid; place-items: center; width: 5rem; height: 5rem; min-width: 42px; min-height: 42px; border-radius: 50%; background: var(--ink); color: #fff; font-size: max(2rem, 17px); }
+.team-steps button:disabled { opacity: 0.25; }
+@media (max-width: 767px) {
+  .service-art.team-note { flex-basis: 86%; min-height: 66rem; padding: 3rem 2.4rem; }
+  .team-note .team-tile { right: 2.4rem; top: 2.4rem; width: 14rem; height: 14rem; border-radius: 3.4rem; font-size: 7rem; }
+}

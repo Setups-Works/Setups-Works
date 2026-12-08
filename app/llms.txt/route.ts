@@ -48,6 +48,7 @@ ${list(posts.map((p) => [p.title, `/blog/${p.slug}`, p.excerpt]))}
 
 - [Start a project](${siteUrl}/start-project)
 - [Contact](${siteUrl}/contact)
+- [Nitheesh Rajendran, founder and CEO](${siteUrl}/about/nitheesh-rajendran)
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

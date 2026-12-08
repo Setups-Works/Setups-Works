@@ -7,7 +7,6 @@ const moved: [from: string, to: string][] = [
   ["/portfolio/:slug", "/projects"],
   ["/case-studies", "/projects"],
   ["/case-studies/:slug", "/projects"],
-  ["/about/nitheesh-rajendran", "/team"],
   ["/team/:slug", "/team"],
   ["/search", "/"],
   ["/blog/do-you-need-an-app-or-a-better-website", "/blog/website-web-app-or-mobile-app"],

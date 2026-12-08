@@ -22,6 +22,12 @@ async function artwork(art: Art) {
           <img src={await inline(art.image)} width={560} height={430} alt="" style={{ objectFit: "cover", objectPosition: "left top" }} />
         </div>
       );
+    case "photo":
+      return (
+        <div style={{ position: "absolute", left: 750, top: 70, width: 380, height: 490, display: "flex", padding: 16, borderRadius: 30, background: "#fff", transform: "rotate(4deg)", boxShadow: "0 30px 60px rgba(0,0,0,0.4)" }}>
+          <img src={await inline(art.image)} width={348} height={458} alt="" style={{ objectFit: "cover", borderRadius: 18 }} />
+        </div>
+      );
     case "logo":
       return (
         <div style={{ position: "absolute", left: 790, top: 160, width: 300, height: 300, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 66, background: "#fff", transform: "rotate(6deg)", boxShadow: "0 30px 60px rgba(0,0,0,0.35)" }}>
