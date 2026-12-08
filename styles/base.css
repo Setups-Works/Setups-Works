@@ -1,0 +1,42 @@
+/* 1rem = 10 design pixels of a 1380 x 850 screen, so the layout scales like the reference */
+html { font-size: min(calc(100vw / 138), calc(100vh / 82)); }
+:root { --bg: #f7f7f7; --ink: #181818; --red: #98211c; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Instrument Sans Variable", system-ui, sans-serif;
+  font-size: max(1.5rem, 12px); line-height: 1.5; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+button:disabled { opacity: 0.35; cursor: default; }
+img { display: block; max-width: 100%; }
+ul { list-style: none; }
+em { font-style: normal; color: #2b2be0; }
+em.pink { color: #c22be0; }
+/* one heading style everywhere: the system display face, bold and tight, last line in italic */
+h1, h2, h3, h4 {
+  font-family: -apple-system, "SF Pro Display", Inter, system-ui, sans-serif;
+  font-weight: 700; letter-spacing: -0.045em; line-height: 1.08;
+}
+h4 { letter-spacing: -0.025em; }
+h1 .line:last-child:not(:first-child), h2 .line:last-child:not(:first-child), h3 em { font-style: italic; }
+h3 em { display: block; color: inherit; }
+.line { display: block; }
+.w { display: inline-block; }
+.h2 { font-size: 6rem; }
+.h3 { font-size: 3.4rem; }
+.h3.big { font-size: 4rem; }
+.h4 { font-size: 2.4rem; }
+.eyebrow { font-size: max(1.2rem, 10px); font-weight: 700; letter-spacing: 0.28em; margin-bottom: 1.4rem; }
+.body { max-width: 34rem; margin-top: 2.4rem; letter-spacing: -0.01em; }
+
+@media (max-width: 767px) {
+  html { font-size: calc(100vw / 52); }
+  .h2 { font-size: 5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

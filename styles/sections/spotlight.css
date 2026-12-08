@@ -1,0 +1,56 @@
+/* positions are design pixels / 10, measured from the 1380-wide design */
+
+/* the panel colour, registered so that it fades between slides */
+@property --panel { syntax: "<color>"; inherits: true; initial-value: #2f5240; }
+.spot { position: relative; height: calc(100svh + var(--slides) * 65svh); transition: --panel 0.7s; }
+.spot-sticky { position: sticky; top: 0; overflow: clip; }
+.spot-head { position: absolute; left: 10rem; top: 11.2rem; animation: spot-in 0.5s ease both; }
+.spot-head h2 { font-size: 6.6rem; line-height: 1.05; }
+.spot-head h2 span { display: block; }
+.spot .chip > span { font-size: max(2.1rem, 12px); rotate: 8deg; }
+
+.spot-panel {
+  position: absolute; left: 10rem; right: 10rem; top: 32.8rem; height: 47.8rem; overflow: hidden;
+  border-radius: 1.5rem; background: var(--panel);
+}
+.spot-marks { position: absolute; z-index: 2; left: 3rem; top: 3rem; display: grid; gap: 0.6rem; }
+.spot-marks i { width: 5.2rem; height: 5.2rem; background: #fff; border-radius: 1.7rem 1.7rem 0 1.7rem; }
+.spot-marks i + i { background: #1d1d1d; border-radius: 1.7rem 0 1.7rem 1.7rem; }
+
+.spot-dots { position: absolute; z-index: 2; right: 3rem; top: 3rem; display: flex; align-items: center; gap: 0.5rem; }
+.spot-dots button { width: 0.7rem; height: 0.7rem; background: rgb(255 255 255 / 0.4); border-radius: 1rem; transition: width 0.4s; }
+/* the active dot stretches into a bar that loads as you scroll */
+.spot-dots button[aria-pressed="true"] { width: 4.5rem; background: linear-gradient(#fff, #fff) left / calc(var(--fill, 1) * 100%) 100% no-repeat rgb(255 255 255 / 0.3); }
+
+.spot-rise { position: absolute; inset: 0; }
+.spot-visual { position: absolute; inset: 0 12rem; display: flex; justify-content: center; align-items: flex-end; animation: spot-next 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.spot-shot { height: 41rem; width: auto; max-width: 100%; object-fit: cover; object-position: left top; border-radius: 1.8rem 1.8rem 0 0; background: #fff; box-shadow: 0 2rem 5rem rgb(0 0 0 / 0.25); }
+.spot-logo { align-self: center; width: 24rem; height: 24rem; border-radius: 5rem; box-shadow: 0 2rem 5rem rgb(0 0 0 / 0.4); }
+
+.spot-open {
+  position: absolute; z-index: 2; left: 3.1rem; bottom: 2.9rem; padding: 0 2.4rem; line-height: 2.8rem; border-radius: 5rem;
+  background: #fff; color: #111; font-size: max(1.3rem, 12px); font-weight: 600; box-shadow: 0 0 0 0.7rem rgb(255 255 255 / 0.2);
+}
+.spot-arrows button { color: #111; }
+.spot-arrows { position: absolute; z-index: 2; right: 3rem; bottom: 3rem; display: flex; gap: 0.6rem; }
+
+@keyframes spot-in { from { opacity: 0; translate: 0 1.6rem; } }
+@keyframes spot-next { from { opacity: 0; translate: 18rem 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spot { height: auto; }
+}
+
+@media (max-width: 767px) {
+  .spot-head { left: 20px; right: 20px; top: 80px; }
+  .spot-head h2 { font-size: 4.4rem; }
+  .spot .chip { display: none; }
+  .spot-panel { left: 20px; right: 20px; top: 36rem; height: auto; bottom: 24px; }
+  .spot-marks { left: 2rem; top: 2rem; grid-auto-flow: column; }
+  .spot-dots { right: 2rem; top: 2.6rem; }
+  .spot-visual { inset: 9rem 2rem 11rem; align-items: center; }
+  .spot-shot { height: auto; max-height: 100%; width: 100%; object-fit: contain; background: none; box-shadow: none; border-radius: 1.4rem; }
+  .spot-logo { width: 20rem; height: 20rem; }
+  .spot-open { left: 2.4rem; bottom: 2.6rem; }
+  .spot-arrows { right: 2rem; bottom: 2rem; }
+}

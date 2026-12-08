@@ -1,0 +1,38 @@
+/* Start a project: a service-style art panel with the form sitting on it */
+.service-art.start-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; gap: 4rem; padding: 3rem; transition: background-color 0.5s; }
+.svc-panel.start-panel::before { background: linear-gradient(90deg, var(--panel-color) 30%, transparent 70%); }
+.start-copy { position: relative; z-index: 1; display: flex; flex-direction: column; min-width: 0; padding: 4rem 0 2rem 3rem; }
+.start-copy h1 { font-size: 6rem; }
+.start-art { position: relative; min-height: 23rem; margin-top: 1rem; }
+.start-art .svc-tile b { width: 10rem; height: 10rem; border-radius: 2.6rem; font-size: 4.4rem; }
+.start-art .svc-tile.main b { width: 15rem; height: 15rem; border-radius: 3.6rem; font-size: 7rem; }
+.start-art .chip { white-space: nowrap; }
+.start-promises { display: grid; gap: 1.2rem; margin-top: 2rem; padding: 0; list-style: none; font-weight: 500; font-size: max(1.45rem, 14px); }
+.start-promises li { display: flex; gap: 1.2rem; align-items: flex-start; line-height: 1.4; }
+.start-promises li::before { content: "✓"; flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: #e8f55a; color: var(--ink); font-size: 1.2rem; font-weight: 800; }
+.start-contact { display: flex; flex-wrap: wrap; gap: 0.6rem 2.4rem; margin-top: 3rem; font-weight: 700; font-size: max(1.8rem, 15px); overflow-wrap: anywhere; }
+
+.start-card { position: relative; z-index: 1; min-width: 0; border-radius: 2rem; background: #fff; color: var(--ink); box-shadow: 0 3rem 6rem rgb(0 0 0 / 0.25); scroll-margin-top: 10rem; }
+.start-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.8rem; padding: 0.6rem; border-radius: 1.6rem; background: #f4f4f4; }
+.start-tabs button { padding: 1.4rem 1rem; border-radius: 1.2rem; font-weight: 600; font-size: max(1.45rem, 13px); transition: background-color 0.2s, color 0.2s; }
+.start-tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.start-card .enquiry-form { padding: 2.8rem 3rem 3.2rem; }
+.start-progress { display: flex; align-items: center; gap: 0.8rem; color: #777; font-size: max(1.3rem, 12px); }
+.start-progress i { width: 4rem; height: 0.5rem; border-radius: 9px; background: #e6e6e6; }
+.start-progress i.on { background: var(--ink); }
+.start-progress span { margin-left: 0.6rem; }
+.start-step { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; min-width: 0; }
+.start-step[hidden] { display: none; }
+.btn.start-back { background: #f4f4f4; }
+
+@media (max-width: 767px) {
+  /* words first, then the form; the icons and long list make way for it */
+  .service-art.start-panel { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; padding: 1.2rem; }
+  .svc-panel.start-panel::before { background: linear-gradient(var(--panel-color) 30%, transparent 90%); }
+  .start-copy { padding: 3rem 1.4rem 0; }
+  .start-copy h1 { font-size: 4.6rem; }
+  .start-art, .start-promises { display: none; }
+  .start-contact { margin-top: 2rem; }
+  .start-step { grid-template-columns: minmax(0, 1fr); }
+  .start-card .enquiry-form { padding: 2.4rem 1.8rem 2.8rem; }
+}

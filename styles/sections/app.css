@@ -1,0 +1,35 @@
+/* one app: its screens in the header panel and in a row to swipe */
+.app-logo { width: 8rem; height: 8rem; margin-bottom: 2rem; border-radius: 2rem; box-shadow: 0 1.4rem 3rem rgb(0 0 0 / 0.3); }
+.app-phones { position: relative; display: flex; justify-content: center; align-items: center; min-width: 0; }
+.app-phone { display: block; width: 22rem; }
+
+/* the mockup: sizes are shares of its own width, so it scales anywhere */
+.phone { display: block; container-type: inline-size; }
+.phone > span { position: relative; display: block; aspect-ratio: 346 / 690; overflow: hidden; border: 3.5cqw solid #05060a; outline: 0.9cqw solid #4a4e57; border-radius: 16cqw; background: #fff; box-shadow: -5cqw 10cqw 22cqw rgb(10 25 45 / 0.32); }
+.phone img { display: block; width: 100%; margin-top: -6cqw; }
+.phone.own img { margin-top: 1cqw; }
+.phone.none img { height: 100%; margin: 0; object-fit: cover; }
+.phone u { position: absolute; left: 50%; top: 2.9cqw; width: 4.6cqw; height: 4.6cqw; translate: -50% 0; border-radius: 50%; background: #05060a; }
+.app-phone.p0 { position: relative; z-index: 1; width: 26rem; order: 1; }
+.app-phone.p1 { order: 0; margin-right: -5rem; rotate: -8deg; }
+.app-phone.p2 { order: 2; margin-left: -5rem; rotate: 8deg; }
+
+.app-screens { padding-top: 10rem; padding-bottom: 0; }
+.screen-row { display: flex; gap: 2rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 5rem; padding: 1rem 1rem 5rem; list-style: none; cursor: grab; scrollbar-width: none; }
+.screen-row::-webkit-scrollbar { display: none; }
+.screen-row.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.screen-row li { flex: none; width: 27rem; scroll-snap-align: start; }
+.screen-row figure { margin: 0; }
+.screen-row figcaption { margin-top: 1.2rem; color: #555; font-size: max(1.35rem, 13px); }
+.screen-nav { display: flex; justify-content: center; gap: 1rem; margin-top: 1rem; }
+.screen-nav button { display: grid; place-items: center; width: max(4.8rem, 40px); height: max(4.8rem, 40px); border-radius: 50%; background: #fff; font-size: max(2rem, 18px); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08); }
+.screen-nav button:hover { background: var(--ink); color: #fff; }
+
+@media (max-width: 767px) {
+  .app-phones { padding: 3rem 0; }
+  .app-phone { width: 15rem; }
+  .app-phone.p0 { width: 18rem; }
+  .app-screens { padding-top: 60px; }
+  .screen-row { margin-top: 3rem; }
+  .screen-row li { width: 62%; }
+}

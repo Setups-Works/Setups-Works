@@ -1,0 +1,42 @@
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding-top: 0; }
+.duo-card { position: relative; height: 66rem; overflow: hidden; border-radius: 2.4rem; }
+.duo-card.own { background: radial-gradient(90% 70% at 60% 25%, #dd1566, #b8044b); color: #fff; }
+.duo-card.serve { background: #fff; }
+.duo-art { position: absolute; inset: 0; pointer-events: none; }
+
+/* product logos, floating; the last one sits behind the text and goes soft */
+.duo-logo { position: absolute; display: block; }
+.duo-logo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 24%; box-shadow: 0 2.4rem 4rem rgb(60 0 25 / 0.45); rotate: var(--turn); animation: duo-float 5s ease-in-out infinite alternate; }
+.duo-logo:nth-child(1) { --turn: -9deg; left: 8%; top: 7rem; width: 21rem; height: 21rem; }
+.duo-logo:nth-child(2) { --turn: 10deg; right: 9%; top: 4rem; width: 16rem; height: 16rem; }
+.duo-logo:nth-child(3) { --turn: 7deg; right: 17%; top: 23rem; width: 19rem; height: 19rem; }
+.duo-logo:nth-child(4) { --turn: -14deg; right: -6%; bottom: 3rem; width: 25rem; height: 25rem; }
+.duo-logo:nth-child(2) img { animation-delay: -2s; }
+.duo-logo:nth-child(3) img { animation-delay: -3.4s; }
+@keyframes duo-float { from { translate: 0 -1rem; } to { translate: 0 1.2rem; } }
+
+/* a flower with one petal per service */
+.duo-stem { position: absolute; inset: 0; width: 100%; height: 100%; }
+.duo-flower { position: absolute; right: -2rem; top: -3rem; width: 42rem; height: 42rem; }
+.duo-spin { position: absolute; inset: 0; animation: duo-spin 60s linear infinite; }
+.duo-petal { position: absolute; left: 50%; top: 1rem; width: 12.4rem; height: 20rem; margin-left: -6.2rem; transform-origin: 50% 100%; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: linear-gradient(160deg, #f6a23c, #ee4f6a 55%, #c85bd0); box-shadow: inset -0.6rem 0 1.6rem rgb(120 0 60 / 0.25); }
+.duo-petal:nth-child(even) { background: linear-gradient(200deg, #f58fc4, #b06be0 60%, #f2763a); }
+.duo-petal i { position: absolute; left: 50%; top: 3rem; translate: -50% 0; display: grid; color: #fff; font-size: 3.6rem; animation: duo-spin 60s linear infinite reverse; }
+.duo-spin b { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 11rem; height: 11rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffb14a, #d23b4f 55%, #5b2a86); color: #fff; font-size: 4.4rem; box-shadow: 0 1rem 2rem rgb(90 0 60 / 0.35); }
+@keyframes duo-spin { to { transform: rotate(360deg); } }
+
+/* caption over a soft blur */
+.duo-copy { position: absolute; inset: auto 0 0; z-index: 1; padding: 8rem 4rem 4rem; }
+.duo-copy::before { content: ""; position: absolute; inset: 0; z-index: -1; backdrop-filter: blur(22px); mask-image: linear-gradient(transparent, #000 45%); }
+.duo-copy h3 { font-size: 4.8rem; line-height: 1.08; }
+.duo-copy p { max-width: 40rem; margin: 1.8rem 0 2.2rem; opacity: 0.75; }
+.duo-copy .btn { min-width: 12.6rem; justify-content: center; }
+.duo-card.own .mini-icons span { background: transparent; border-color: rgb(255 255 255 / 0.7); }
+.duo-card.own .btn.light { background: #fff; color: var(--ink); }
+
+@media (max-width: 767px) {
+  .duo { grid-template-columns: 1fr; padding-top: 0; }
+  .duo-card { height: 70rem; }
+  .duo-copy { padding: 8rem 2.6rem 2.8rem; }
+  .duo-flower { right: -6rem; }
+}

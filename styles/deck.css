@@ -1,0 +1,31 @@
+.screen { position: relative; height: 100vh; height: 100svh; min-height: 56rem; }
+/* no transform here: bubbles inside must be able to sit above the travelling cards */
+.stage { position: relative; width: 138rem; height: 85rem; top: calc(50% - 42.5rem); left: calc(50% - 69rem); }
+.section { position: relative; max-width: 138rem; margin: 0 auto; padding: 14rem 7.5rem 6rem; }
+.deck { position: relative; }
+.deck-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: clip; }
+.deck-card { position: absolute; top: 0; left: 50%; margin-left: 0; will-change: transform; }
+.deck-card.square { width: 22rem; height: 22rem; }
+.deck-card.tall { width: 20rem; height: 23.5rem; }
+/* pinned copies of the same cards; the window around them is clipped by the folder timeline */
+.folder-window { position: absolute; inset: 0; z-index: 1; visibility: hidden; pointer-events: none; }
+.fcard { position: absolute; left: 50%; top: 50%; width: 20rem; height: 23.5rem; margin: -11.75rem 0 0 -10rem; will-change: transform; }
+.deck-card > *, .fcard > * {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 1.8rem;
+  box-shadow: 0 1.6rem 3.5rem rgb(0 0 0 / 0.13);
+}
+.note .badge { position: absolute; top: 1.4rem; right: 1.4rem; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--ink); color: #fff; font-style: normal; font-size: 1.4rem; }
+.note { position: relative; background: #fff; padding: 2rem; display: flex; flex-direction: column; font-size: 1.15rem; }
+.note b { font-size: 1.7rem; line-height: 1.15; }
+.note small { color: #999; margin-top: 0.6rem; font-size: 0.9rem; }
+.note p { margin-top: auto; }
+
+@media (max-width: 767px) {
+  .stage { width: 100%; height: 100%; top: 0; left: 0; }
+  .section { padding: 90px 20px 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck > .deck-layer { display: none; }
+  main > script + .deck > .deck-layer, .deck:first-child > .deck-layer { display: block; }
+}
