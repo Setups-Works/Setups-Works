@@ -62,11 +62,11 @@ export const skillGroups: [label: string, items: string[]][] = [
 
 export const films = [
   {
-    title: "Neram", year: undefined, role: "Director, Writer", format: "Short film · Sci-Fi", url: "https://www.imdb.com/title/tt36239689/",
+    title: "Neram", year: undefined, poster: "/films/neram.jpg", height: 1120, role: "Director, Writer", format: "Short film · Sci-Fi", url: "https://www.imdb.com/title/tt36239689/",
     text: "A boy's discovery of a time-controlling watch leads him to alter fate, risking the life of a loved one.",
   },
   {
-    title: "Number Thaan Kaasu", year: "2024", role: "Director, Writer", format: "Short film · Drama", url: "https://www.imdb.com/title/tt32792683/",
+    title: "Number Thaan Kaasu", year: "2024", poster: "/films/number-thaan-kaasu.jpg", height: 1131, role: "Director, Writer", format: "Short film · Drama", url: "https://www.imdb.com/title/tt32792683/",
     text: "Two friends create a virtual wallet for quick cash, unaware a web developer tracks their scam. Their meeting sparks a confrontation and police intervention.",
   },
 ];

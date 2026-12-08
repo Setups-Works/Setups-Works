@@ -43,8 +43,11 @@
 .founder-study h3, .founder-pod h3 { font-size: max(3.4rem, 22px); }
 .founder-study a { font-weight: 700; text-decoration: underline; text-underline-offset: 0.4rem; }
 .founder-films { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-.service-art.founder-film { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 1.4rem; aspect-ratio: auto; min-height: 52rem; padding: 4rem; border-radius: 2.4rem; background-color: #26262b; color: #fff; }
+.service-art.founder-film { display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 1.4rem; aspect-ratio: auto; padding: 4rem; border-radius: 2.4rem; background-color: #26262b; color: #fff; }
 .service-art.founder-film.art-blocks { background-color: #8d1236; }
+/* the whole poster, as a tilted card at the top of its panel */
+.founder-film img { align-self: center; width: min(78%, 40rem); height: auto; margin: 1rem 0 2.4rem; border-radius: 1.6rem; box-shadow: 0 3rem 6rem rgb(0 0 0 / 0.45); rotate: -3deg; }
+.founder-film.art-blocks img { rotate: 3deg; }
 .founder-film h3 { font-size: max(4.6rem, 28px); line-height: 1.05; }
 .founder-film p:not(.eyebrow) { max-width: 50rem; opacity: 0.9; line-height: 1.55; }
 .founder-film small { padding: 0.6rem 1.4rem; border-radius: 99px; background: rgb(255 255 255 / 0.18); font-size: max(1.3rem, 12px); }
@@ -55,6 +58,5 @@
   .founder-facts dl, .founder-films, .founder-skill-grid { grid-template-columns: minmax(0, 1fr); }
   .service-art.founder-quote { padding: 6rem 2.4rem; }
   .service-art.founder-study, .service-art.founder-pod, .service-art.founder-film { padding: 3rem 2.4rem; }
-  .service-art.founder-film { min-height: 44rem; }
 }
 .founder-skills .svc-head, .founder-media .svc-head { margin-bottom: 6rem; }

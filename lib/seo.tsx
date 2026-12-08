@@ -139,6 +139,6 @@ export function founderNode(): Node {
 /** The founder's short films, each pointing back to the same person. */
 export const filmNodes = (): Node[] =>
   films.map((f) => ({
-    "@type": "Movie", name: f.title, url: f.url, sameAs: f.url, description: f.text, genre: f.format,
+    "@type": "Movie", name: f.title, url: f.url, sameAs: f.url, image: `${siteUrl}${f.poster}`, description: f.text, genre: f.format,
     ...(f.year ? { dateCreated: f.year } : {}), director: { "@id": ids.founder }, author: { "@id": ids.founder },
   }));

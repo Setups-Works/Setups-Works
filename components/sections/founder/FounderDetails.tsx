@@ -110,6 +110,7 @@ export function FounderMedia() {
       <div className="founder-films">
         {films.map((f, i) => (
           <Reveal as="article" className={`service-art founder-film ${i ? "art-blocks" : "art-stripes"}`} key={f.title} y={90} delay={i * 0.12}>
+            <img src={f.poster} width={800} height={f.height} alt={`Poster of ${f.title}, a short film by ${people[0].name}`} loading="lazy" />
             <p className="eyebrow">{[f.format, f.year].filter(Boolean).join(" · ").toUpperCase()}</p>
             <h3>{f.title}</h3>
             <p>{f.text}</p>
