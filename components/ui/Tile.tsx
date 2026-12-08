@@ -12,7 +12,8 @@ export function Mark({ name, logo, icon, color }: Brandable) {
 }
 
 /** Square or tall card with a mark and a name, used by the travelling card decks. */
-export function Tile({ item, label, href }: { item: Brandable; label: string; href?: string }) {
+/** `art` names a pattern; with it the card is the item's colour with white words. */
+export function Tile({ item, label, href, art }: { item: Brandable; label: string; href?: string; art?: string }) {
   const face = (
     <>
       <Mark {...item} color="#fff" />
@@ -22,10 +23,12 @@ export function Tile({ item, label, href }: { item: Brandable; label: string; hr
       </span>
     </>
   );
+  const look = art ? `tile-face painted art-${art}` : "tile-face";
+  const paint = art ? { backgroundColor: item.color } : { background: item.color };
   // the decks repeat links that are elsewhere on the page, so keyboards skip them
   return href ? (
-    <AppLink className="tile-face" style={{ background: item.color }} href={href} tabIndex={-1} draggable={false}>{face}</AppLink>
+    <AppLink className={look} style={paint} href={href} tabIndex={-1} draggable={false}>{face}</AppLink>
   ) : (
-    <div className="tile-face" style={{ background: item.color }}>{face}</div>
+    <div className={look} style={paint}>{face}</div>
   );
 }
