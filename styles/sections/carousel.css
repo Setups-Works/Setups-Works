@@ -1,0 +1,47 @@
+/* positions follow the design: a 31.8rem copy column, then exactly four 22rem tiles */
+.carousel {
+  display: grid; grid-template-columns: 31.8rem 92.2rem; justify-content: center; align-content: center;
+  grid-template-areas: "copy all" "copy track" "arrows bar";
+  padding: 12rem 0 9rem;
+}
+.carousel-copy { grid-area: copy; align-self: start; width: 36rem; }
+.carousel .eyebrow span { color: #c23ce0; }
+.carousel h2 { font-size: 6.4rem; line-height: 1.1; white-space: nowrap; }
+.carousel-copy > p:last-child { max-width: 31rem; margin-top: 2.4rem; }
+
+.carousel-all { grid-area: all; justify-self: end; align-self: end; margin: 11rem 0 4.7rem; }
+.carousel-all .btn { min-width: 12.5rem; justify-content: center; }
+
+.carousel-track { grid-area: track; position: relative; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-track { cursor: grab; user-select: none; }
+.carousel-track.dragging { cursor: grabbing; scroll-snap-type: none; }
+.carousel-track.dragging a { cursor: grabbing; }
+.carousel-row { display: flex; gap: 1.4rem; width: max-content; }
+.service-item { width: 22rem; scroll-snap-align: start; }
+.service-item b { display: block; margin: 1.6rem 0.8rem 0; font-size: max(1.7rem, 13px); letter-spacing: -0.02em; }
+
+.service-art { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 1.4rem; }
+.service-art i { display: grid; place-items: center; width: 9rem; height: 9rem; border-radius: 2.4rem; background: #fff; font-style: normal; font-size: 4.4rem; box-shadow: 0 1.2rem 3rem rgb(0 0 0 / 0.25); transition: scale 0.3s, rotate 0.3s; }
+.service-item:hover .service-art i, .service-item:focus-visible .service-art i { scale: 1.12; rotate: -6deg; }
+.service-art.art-grid { background-image: radial-gradient(circle, rgb(255 255 255 / 0.28) 28%, transparent 30%); background-size: 2.2rem 2.2rem; }
+.service-art.art-fan { background-image: repeating-linear-gradient(125deg, #ff5d8f55 0 2rem, #ffb34755 2rem 4rem, #4be0c455 4rem 6rem, transparent 6rem 9rem); }
+.service-art.art-rays { background-image: repeating-conic-gradient(from 0deg at 50% 100%, rgb(255 255 255 / 0.2) 0 9deg, transparent 9deg 18deg); }
+.service-art.art-rings { background-image: repeating-radial-gradient(circle at 15% 85%, rgb(255 255 255 / 0.22) 0 1.4rem, transparent 1.4rem 3.4rem); }
+.service-art.art-blocks { background-image: conic-gradient(#ffffff2e 25%, transparent 0 50%, #0000001f 0 75%, transparent 0); background-size: 11rem 11rem; }
+.service-art.art-stripes { background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.2) 0 1.4rem, transparent 1.4rem 3.2rem); }
+
+.carousel-arrows { grid-area: arrows; display: flex; gap: 0.6rem; align-self: center; margin-top: 5rem; }
+.carousel-arrows .round { background: #eee; box-shadow: none; }
+.carousel-bar { grid-area: bar; position: relative; align-self: center; height: 0.4rem; margin-top: 5rem; margin-right: 6.8rem; border-radius: 1rem; background: #e6e6e6; }
+.carousel-bar i { position: absolute; top: 0; height: 100%; border-radius: inherit; background: var(--ink); }
+
+@media (max-width: 767px) {
+  .carousel { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "copy copy" "track track" "bar bar" "arrows all"; padding: 50px 20px 30px; }
+  .carousel-copy { width: auto; }
+  .carousel h2 { font-size: 5rem; }
+  .carousel-track { margin: 28px -20px 0 0; }
+  .service-item { width: 32rem; }
+  .carousel-bar { margin: 24px 0; }
+  .carousel-arrows, .carousel-all { margin: 0; align-self: center; }
+}

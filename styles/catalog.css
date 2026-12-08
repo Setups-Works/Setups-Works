@@ -1,0 +1,43 @@
+/* cards, grids and marks used on the home page and inner pages */
+.mark { display: grid; place-items: center; flex-shrink: 0; width: 6rem; height: 6rem; min-width: 44px; min-height: 44px; border-radius: 1.6rem; overflow: hidden; font-size: 2.8rem; font-weight: 700; }
+/* logos are complete app icons, so they fill the box */
+.mark img { width: 100%; height: 100%; object-fit: cover; }
+
+.tile-face { display: flex; flex-direction: column; justify-content: space-between; padding: 1.8rem; }
+.tile-face .mark { width: 7rem; height: 7rem; border-radius: 1.8rem; font-size: 3.2rem; }
+.tile-face b { display: block; font-size: 2.1rem; line-height: 1.15; letter-spacing: -0.03em; }
+.tile-face small { display: block; margin-top: 0.4rem; font-size: 1.15rem; color: #666; }
+/* the next card in the fan covers the right side, so names wrap before it */
+.square .tile-face > span:last-child { max-width: 11.5rem; }
+.square .tile-face { gap: 0.4rem; padding-bottom: calc(1.8rem + var(--lift, 0) * 6rem); }
+/* the folder crops the edges of the tall cards, so their content stays in the middle */
+.deck-card.tall > .tile-face, .fcard > .tile-face { justify-content: center; align-items: center; gap: 1.6rem; padding: 4rem; text-align: center; }
+.tall .tile-face b, .fcard .tile-face b { font-size: 1.65rem; }
+.tall .tile-face small, .fcard .tile-face small { display: none; }
+
+.block { padding-top: 9rem; padding-bottom: 3rem; }
+.block-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 3rem; }
+.block-head .eyebrow { margin-bottom: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 4rem; }
+.grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.info-card, .feature-card { display: flex; flex-direction: column; align-items: flex-start; padding: 2.6rem; border-radius: 2rem; background: #fff; }
+/* the reveal animation sets transform, so hover uses `translate` */
+.info-card { transition: translate 0.3s, box-shadow 0.3s !important; }
+.info-card:hover { translate: 0 -0.5rem; box-shadow: 0 1.4rem 3rem rgb(0 0 0 / 0.09); }
+.info-card small { margin-top: 2rem; font-size: max(1.15rem, 11px); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #777; }
+.info-card h3, .feature-card h3 { margin-top: 0.8rem; font-size: max(2.2rem, 18px); }
+.info-card p, .feature-card p { margin-top: 0.8rem; color: #555; font-size: max(1.4rem, 13px); }
+.info-card .tags { margin-top: 1.8rem; }
+.info-card .more { margin-top: auto; padding-top: 2rem; font-weight: 600; font-size: max(1.3rem, 12px); }
+.number { font-size: max(1.3rem, 12px); font-weight: 700; color: var(--red); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.tags li { padding: 0.5rem 1.4rem; border-radius: 10rem; background: #efefef; font-size: max(1.2rem, 11px); font-weight: 550; }
+
+@media (max-width: 767px) {
+  .block { padding-top: 56px; padding-bottom: 16px; }
+  .block-head { flex-direction: column; align-items: flex-start; }
+  .grid, .grid.cols-2, .grid.cols-4 { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,82 @@
+.apps-fan-screen { overflow: clip; }
+.apps-dark { background: radial-gradient(70% 45% at 50% 0%, #26262c, transparent), #121214; color: #fff; }
+/* scattered stars */
+.apps-dark::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; animation: apps-twinkle 4s ease-in-out infinite alternate;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 22%, #fff, transparent), radial-gradient(1px 1px at 17% 61%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 29% 11%, #fff, transparent), radial-gradient(1px 1px at 36% 44%, #fff, transparent),
+    radial-gradient(1px 1px at 63% 8%, #fff, transparent), radial-gradient(1.5px 1.5px at 71% 39%, #fff, transparent),
+    radial-gradient(1px 1px at 84% 18%, #fff, transparent), radial-gradient(1.5px 1.5px at 93% 55%, #fff, transparent);
+}
+@keyframes apps-twinkle { from { opacity: 0.25; } to { opacity: 0.8; } }
+
+.apps-head { position: absolute; left: 0; right: 0; top: 11.5rem; text-align: center; }
+.apps-tag { display: flex; justify-content: center; align-items: center; gap: 0.7rem; font-size: max(1.3rem, 11px); }
+.apps-tag b { display: inline-flex; align-items: center; gap: 0.5rem; color: #e8f55a; font-weight: 600; }
+.apps-head :is(h1, h2) { margin-top: 1.8rem; font-size: 5.8rem; line-height: 1.12; }
+.apps-head :is(h1, h2) .line:last-child { font-style: normal; color: #c9c9ce; }
+.swash { font-family: "Snell Roundhand", "Segoe Script", cursive; font-weight: 400; font-size: 1.15em; }
+.apps-intro { max-width: 50rem; margin: 1.8rem auto 0; color: #c9c9ce; }
+
+/* name tags with a pointer, bobbing in opposite directions */
+.apps-cursor { position: absolute; z-index: 2; animation: apps-bob 3.6s ease-in-out infinite alternate; }
+.apps-cursor span { display: block; padding: 0.5rem 1.4rem; border-radius: 3rem; background: var(--tag); font-size: max(1.4rem, 11px); }
+.apps-cursor i { position: absolute; width: 1.8rem; height: 1.8rem; background: var(--tag); clip-path: polygon(0 0, 100% 34%, 56% 56%, 34% 100%); }
+.apps-cursor.one { --tag: #2f9c95; left: 15rem; top: 21rem; }
+.apps-cursor.one i { right: -1.2rem; top: -1.4rem; rotate: 90deg; }
+.apps-cursor.two { --tag: #ef5f6b; right: 14rem; top: 30rem; animation-delay: -1.8s; }
+.apps-cursor.two i { left: -1.2rem; top: -1.4rem; }
+@keyframes apps-bob { from { translate: 0 -1rem; } to { translate: 0 1.2rem; } }
+
+.apps-fan { position: absolute; left: 0; right: 0; top: 43rem; height: 42rem; touch-action: pan-y; user-select: none; }
+.apps-fan, .apps-fan .apps-hit { cursor: grab; }
+.apps-fan:active, .apps-fan:active .apps-hit { cursor: grabbing; }
+.apps-fan .apps-card.front .apps-hit:not(:active) { cursor: pointer; }
+.apps-card {
+  position: absolute; left: 50%; top: 0; width: 35.6rem; height: 50rem; margin-left: -17.8rem; padding: 3rem;
+  border-radius: 4rem; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14) inset, 0 1rem 4rem rgb(0 0 0 / 0.45);
+}
+.apps-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: 0.18; pointer-events: none; transition: opacity 0.4s; }
+.apps-card.front::after { opacity: 0; }
+.apps-dark .apps-card.all { color: var(--ink); }
+.apps-card h3 { font-size: 3rem; }
+.apps-card small { display: block; margin-top: 0.4rem; font-size: max(1.2rem, 10px); opacity: 0.8; }
+.apps-art { display: grid; place-items: center; width: 20rem; height: 20rem; margin: 4.5rem auto 0; overflow: hidden; border-radius: 4.6rem; background: #fff; color: #fff; font-size: 9rem; box-shadow: 0 2rem 3rem rgb(0 0 0 / 0.35); animation: apps-bob 4s ease-in-out infinite alternate; }
+.apps-art img { width: 100%; height: 100%; object-fit: cover; }
+.apps-dark .apps-card.all .apps-art { background: #121214; }
+.apps-hit { position: absolute; z-index: 1; inset: 0; width: 100%; border-radius: inherit; }
+.apps-get { position: absolute; z-index: 2; left: 50%; top: 35.4rem; translate: -50% 0; white-space: nowrap; display: flex; align-items: center; gap: 1.2rem; padding: 0.5rem 0.5rem 0.5rem 1.8rem; border-radius: 5rem; background: #fff; color: #111; font-size: max(1.3rem, 11px); font-weight: 600; box-shadow: 0 0.8rem 2rem rgb(0 0 0 / 0.3); }
+.apps-get i { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: #e8f55a; font-style: normal; }
+
+
+/* the same fan on the page background */
+.fan-light { background: radial-gradient(70% 45% at 50% 0%, #fff, transparent); }
+.fan-light .apps-tag b { color: #c2440c; }
+.fan-light .apps-head :is(h1, h2) .line:last-child { color: #6d6d73; }
+.fan-light .apps-intro { color: #555; }
+.fan-light .apps-cursor span { color: #fff; }
+.fan-light .apps-card { color: #fff; box-shadow: 0 1.4rem 4rem rgb(0 0 0 / 0.16); }
+.fan-light .apps-card::after { opacity: 0.07; }
+.fan-light .apps-card.front::after { opacity: 0; }
+.fan-light .apps-card.all .apps-art { color: var(--ink); }
+.fan-light .apps-get { box-shadow: 0 0.8rem 2rem rgb(0 0 0 / 0.3); }
+
+/* menu over the dark section (an open phone menu keeps its light sheet) */
+.nav::before { transition: opacity 0.3s; }
+html.nav-on-dark .nav:not(.open) { color: #fff; }
+html.nav-on-dark .nav:not(.open)::before { opacity: 0; }
+html.nav-on-dark .nav:not(.open) .logo { filter: invert(1); }
+html.nav-on-dark .nav:not(.open) nav i { background: #fff; }
+html.nav-on-dark .nav:not(.open) .nav-pill { background: rgb(255 255 255 / 0.16); }
+html.nav-on-dark .nav:not(.open) .btn.dark { background: #fff; color: var(--ink); }
+html.nav-on-dark .nav:not(.open) .round { color: var(--ink); }
+
+@media (max-width: 767px) {
+  .apps-head { top: 80px; padding: 0 20px; }
+  .apps-head :is(h1, h2) { font-size: 4.4rem; }
+  .apps-cursor { display: none; }
+  .apps-fan { top: auto; bottom: 0; height: 44rem; }
+  /* only as tall as the words and the cards, so no empty band opens between them */
+  .screen.apps-fan-screen { height: 84rem; min-height: 0; }
+}

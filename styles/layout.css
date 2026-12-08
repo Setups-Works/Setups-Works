@@ -1,0 +1,36 @@
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center;
+  height: 12rem; padding: 0 max(5rem, calc(50% - 64rem));
+}
+.nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(var(--bg) 35%, transparent);
+}
+.brand { display: flex; align-items: center; }
+.logo { width: auto; height: 5rem; min-height: 38px; }
+.nav nav { display: flex; gap: 3.2rem; margin-left: auto; margin-right: 4.6rem; }
+.nav nav a { position: relative; isolation: isolate; display: flex; align-items: center; gap: 0.6rem; font-size: max(1.35rem, 12px); font-weight: 550; }
+.nav nav i { width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--ink); }
+.nav-pill { position: absolute; z-index: -1; inset: -0.7rem -1.2rem; border-radius: 5rem; background: #ececec; }
+.nav-actions { display: flex; gap: 0.8rem; }
+.menu-toggle { display: none; }
+.footer { position: relative; display: grid; grid-template-columns: 2.4fr 1.4fr 1.1fr 1.1fr; gap: 3rem; max-width: 134rem; margin: 6rem auto 2rem; padding: 4.5rem 5.5rem 7rem; background: #efefef; border-radius: 2rem; font-size: max(1.3rem, 12px); }
+.footer-logo { display: block; width: max-content; }
+.footer-logo .logo { height: 6rem; min-height: 44px; }
+.footer-about p { max-width: 34rem; margin: 1.6rem 0 2.6rem; }
+.footer li { margin-bottom: 1.2rem; font-weight: 550; }
+.footer h4 { font-size: 1.6rem; margin-bottom: 1.6rem; }
+.copy { position: absolute; right: 5.5rem; left: 5.5rem; bottom: 2.4rem; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem 2rem; }
+
+@media (max-width: 767px) {
+  .nav { padding: 0 20px; height: 72px; }
+  .nav nav { display: none; }
+  .nav-actions { margin-left: auto; }
+  .menu-toggle { display: inline-grid; }
+  .nav.open { background: var(--bg); }
+  .nav.open nav { display: flex; flex-direction: column; gap: 18px; position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 12px 20px 24px; background: var(--bg); box-shadow: 0 20px 30px rgb(0 0 0 / 0.08); font-size: 16px; }
+  .nav.open nav a { font-size: 16px; }
+  .footer { grid-template-columns: 1fr 1fr; margin: 40px 10px 10px; padding: 30px 20px 60px; }
+  .footer-about { grid-column: 1 / -1; }
+  .copy { position: static; grid-column: 1 / -1; justify-content: flex-start; }
+}

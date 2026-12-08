@@ -1,0 +1,38 @@
+/* the About page */
+.about-purpose { padding-top: 4rem; }
+.about-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; padding: 0; list-style: none; }
+.about-stats li { display: grid; gap: 0.6rem; padding: 3.4rem 2rem; border-radius: 2rem; background: #fff; text-align: center; }
+.about-stats strong { font-size: 6rem; line-height: 1; letter-spacing: -0.04em; }
+.about-stats span { color: #666; font-size: max(1.5rem, 13px); }
+.about-two { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+.about-aim { display: flex; flex-direction: column; align-items: flex-start; min-height: 48rem; padding: 4.4rem; border-radius: 2.4rem; color: #fff; }
+.about-aim.aim-0 { background: linear-gradient(160deg, #fb8b2e, #d95500); }
+.about-aim.aim-1 { background: linear-gradient(160deg, #4a8cf7, #1b3fa8); }
+.about-aim i { display: grid; place-items: center; width: 9rem; height: 9rem; margin-bottom: auto; border-radius: 2.4rem; background: #fff; color: var(--ink); font-size: 4.4rem; rotate: -7deg; box-shadow: 0 1.4rem 3rem rgb(0 0 0 / 0.25); }
+.about-aim .eyebrow { margin-top: 4rem; color: inherit; }
+.about-aim h2 { margin-top: 1rem; font-size: 4.2rem; }
+.about-aim > p:last-child { margin-top: 1.6rem; opacity: 0.9; }
+
+.about-journey { padding-bottom: 0; }
+.about-journey ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin-top: 5rem; padding: 0; list-style: none; }
+.about-journey li { display: flex; flex-direction: column; gap: 7rem; padding: 3rem; border-radius: 2rem; background: #fff; font-size: max(1.8rem, 15px); line-height: 1.35; }
+.about-journey li b { font-size: 4.4rem; line-height: 1; letter-spacing: -0.03em; }
+.about-journey li:last-child { background: #121214; color: #fff; }
+
+.tool-rows { display: grid; gap: 1.4rem; margin-top: 5rem; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.tool-row { display: flex; width: max-content; animation: tool-drift 38s linear infinite; }
+.tool-row.back { animation-direction: reverse; }
+.tool-row:hover { animation-play-state: paused; }
+.tool-row ul { display: flex; gap: 1.4rem; margin: 0; padding: 0 1.4rem 0 0; list-style: none; }
+.tool-row li { padding: 1.4rem 2.6rem; border-radius: 99px; background: #fff; font-weight: 600; font-size: max(1.8rem, 14px); white-space: nowrap; }
+@keyframes tool-drift { to { translate: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .tool-row { animation: none; } }
+
+@media (max-width: 767px) {
+  .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+  .about-two { grid-template-columns: minmax(0, 1fr); }
+  .about-aim { min-height: 36rem; padding: 2.8rem; }
+  .about-aim h2 { font-size: 3.8rem; }
+  .about-journey ol { grid-template-columns: minmax(0, 1fr); margin-top: 3rem; }
+  .about-journey li { gap: 2.4rem; }
+}

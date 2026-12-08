@@ -1,0 +1,26 @@
+/* Order matters: shared styles first, then one file per section. */
+@import "../styles/base.css";
+@import "../styles/ui.css";
+@import "../styles/layout.css";
+@import "../styles/deck.css";
+@import "../styles/sections/hero.css";
+@import "../styles/sections/showcase.css";
+@import "../styles/sections/vision.css";
+@import "../styles/sections/spotlight.css";
+@import "../styles/sections/clients.css";
+@import "../styles/sections/carousel.css";
+@import "../styles/sections/among.css";
+@import "../styles/sections/story.css";
+@import "../styles/sections/apps.css";
+@import "../styles/sections/process.css";
+@import "../styles/sections/duo.css";
+@import "../styles/sections/team.css";
+@import "../styles/catalog.css";
+@import "../styles/page.css";
+@import "../styles/sections/poster.css";
+@import "../styles/sections/pages.css";
+@import "../styles/sections/service.css";
+@import "../styles/sections/app.css";
+@import "../styles/sections/about.css";
+@import "../styles/sections/pages-extra.css";
+@import "../styles/sections/start.css";

@@ -1,0 +1,35 @@
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 4rem; padding: 0 2.6rem; border-radius: 10rem; background: #efefef;
+  font-size: max(1.4rem, 12px); font-weight: 500; white-space: nowrap;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 0.8rem 2rem rgb(0 0 0 / 0.12); }
+.btn.dark { background: var(--ink); color: #fff; }
+.btn.light { background: #fff; color: var(--ink); }
+.btn.pink { background: #cb38ea; color: #fff; }
+.btn.small { height: 3.2rem; padding: 0 1.8rem; font-size: max(1.2rem, 11px); background: #fff; }
+.buttons { display: flex; gap: 1.2rem; margin-top: 4rem; }
+.round {
+  display: inline-grid; place-items: center; width: 3.8rem; height: 3.8rem; border-radius: 50%;
+  background: #fff; font-size: max(1.8rem, 15px); box-shadow: 0 0.3rem 1.2rem rgb(0 0 0 / 0.05);
+}
+.chip { position: absolute; z-index: 8; pointer-events: none; }
+.chip a { color: inherit; pointer-events: auto; }
+@media (max-width: 767px) { .chip > span { font-size: max(1.5rem, 11px) !important; white-space: nowrap; } }
+.chip > span {
+  position: relative; display: inline-block; padding: 0.5rem 1.5rem; border-radius: 1.4rem;
+  background: var(--chip); color: #fff; font-size: max(1.8rem, 12px); rotate: 4deg;
+}
+.chip > span::after {
+  content: ""; position: absolute; top: calc(100% - 1px); left: 55%;
+  border: 0.7rem solid transparent; border-top-color: var(--chip);
+}
+.mini-icons { display: flex; justify-content: center; gap: 1rem; }
+.mini-icons.start { justify-content: flex-start; margin-bottom: 1.6rem; }
+.mini-icons span { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 1rem; background: #fff; border: 1px solid #ddd; font-size: 2rem; }
+.drop { position: absolute; }
+.drop span {
+  position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 7rem; height: 7rem;
+  border-radius: 50%; background: #fff; font-size: 3.6rem; box-shadow: 0 0.4rem 1.6rem rgb(0 0 0 / 0.07);
+}

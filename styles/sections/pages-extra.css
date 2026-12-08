@@ -1,0 +1,57 @@
+/* team */
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding-top: 4rem; padding-bottom: 0; }
+.person { padding: 2rem 2rem 4rem; border-radius: 2.4rem; background: #fff; }
+.person-photo { display: grid; place-items: center; overflow: hidden; aspect-ratio: 1; margin-bottom: 3rem; border-radius: 1.6rem; color: #fff; font-weight: 700; font-size: 18rem; }
+.person-photo img { width: 100%; height: 100%; object-fit: cover; }
+.person > .eyebrow, .person h2, .person > p { margin-left: 1.6rem; margin-right: 1.6rem; }
+.person h2 { margin-top: 0.8rem; font-size: 4rem; }
+.person h2 + p { margin-top: 1.4rem; color: #555; }
+.person-place { margin-top: 1.4rem; color: #888; font-size: max(1.35rem, 13px); }
+
+/* blog */
+.posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; align-items: stretch; padding-top: 4rem; padding-bottom: 0; }
+.post-card { border-radius: 2.4rem; background: #fff; }
+.post-card a { display: flex; flex-direction: column; height: 100%; padding: 1.4rem 1.4rem 3rem; }
+.post-cover { display: flex; align-items: flex-end; aspect-ratio: 16 / 10; padding: 2rem; border-radius: 1.4rem; background-image: repeating-radial-gradient(circle at 90% 10%, rgb(255 255 255 / 0.16) 0 1.4rem, transparent 1.4rem 3.4rem) !important; color: #fff; font-size: max(2rem, 16px); transition: scale 0.3s; }
+.post-card a:hover .post-cover { scale: 0.97; }
+.post-card h2 { margin: 2.2rem 1.2rem 0; font-size: max(2.4rem, 19px); line-height: 1.2; }
+.post-card p { margin: 1.2rem 1.2rem 2rem; color: #555; }
+.post-card small { margin: auto 1.2rem 0; color: #888; font-size: max(1.25rem, 12px); }
+
+.article { padding-bottom: 0; }
+/* the same rings as the article's card on the blog page */
+.article > header { padding: 5rem 6rem 6rem; border-radius: 2.4rem; background-image: repeating-radial-gradient(circle at 90% 10%, rgb(255 255 255 / 0.14) 0 2.6rem, transparent 2.6rem 6.4rem) !important; color: #fff; }
+.article > header a { opacity: 0.85; font-weight: 550; }
+.article > header .eyebrow { margin-top: 4rem; color: inherit; }
+.article h1 { max-width: 90rem; margin: 1.4rem 0 2rem; font-size: 5rem; line-height: 1.08; letter-spacing: -0.035em; }
+.article > .prose { max-width: 78rem; margin: 6rem auto 0; }
+
+/* long text */
+.prose { font-size: max(1.8rem, 16px); line-height: 1.7; color: #333; overflow-wrap: break-word; }
+.prose h1 { color: var(--ink); font-size: 4.8rem; line-height: 1.1; letter-spacing: -0.035em; }
+.prose h2 { margin: 4.4rem 0 1.4rem; color: var(--ink); font-size: max(2.8rem, 21px); line-height: 1.2; }
+.prose h3 { margin: 3rem 0 1rem; color: var(--ink); font-size: max(2.1rem, 18px); }
+.prose p { margin-bottom: 1.8rem; }
+.prose ul, .prose ol { margin: 0 0 1.8rem; padding-left: 2.4rem; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li { margin-bottom: 0.8rem; }
+
+/* policies */
+.legal { display: grid; grid-template-columns: 26rem minmax(0, 76rem); gap: 6rem; align-items: start; justify-content: center; }
+.legal > nav { position: sticky; top: 14rem; display: grid; gap: 0.6rem; }
+.legal > nav a { padding: 1rem 1.6rem; border-radius: 1.2rem; font-weight: 550; font-size: max(1.4rem, 13px); }
+.legal > nav a[aria-current] { background: var(--ink); color: #fff; }
+.legal-date { color: #888; margin-top: 1rem; }
+
+@media (max-width: 767px) {
+  .people, .posts, .legal { grid-template-columns: minmax(0, 1fr); }
+  .person-photo { font-size: 12rem; }
+  .article > header { padding: 3.2rem 2.2rem; }
+  .article h1 { font-size: 3.6rem; }
+  .article > .prose { margin-top: 3rem; }
+  .legal { gap: 3rem; }
+  .legal > nav { position: static; display: flex; flex-wrap: wrap; }
+  .legal > nav a { background: #fff; }
+  .prose h1 { font-size: 3.8rem; }
+}

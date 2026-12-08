@@ -1,0 +1,28 @@
+.marble {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(40% 25% at 18% 30%, #ececec, transparent 70%),
+    radial-gradient(30% 50% at 78% 65%, #ededed, transparent 70%),
+    radial-gradient(50% 30% at 45% 85%, #eee, transparent 70%),
+    radial-gradient(25% 40% at 70% 10%, #efefef, transparent 70%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: scale(1.18) rotate(4deg); } }
+.hero { overflow: hidden; }
+.hero-title {
+  position: absolute; top: 17rem; width: 100%; text-align: center; font-size: 8.4rem; line-height: 1.04;
+  color: #1d1d1f;
+}
+.hero-heart { display: inline-block; width: 0.62em; height: 0.58em; vertical-align: 0.04em; }
+.hero-foot { position: absolute; top: 65.5rem; width: 100%; text-align: center; }
+.hero-foot .buttons { justify-content: center; }
+
+@media (max-width: 767px) {
+  .hero-title { top: 13%; font-size: 5.6rem; padding: 0 16px; }
+  /* each line stays its own block and wraps evenly, so the italic line and the "/" never get stranded */
+  .hero-title .line { text-wrap: balance; }
+  .hero-foot { top: auto; bottom: 6%; padding: 0 24px; }
+  .hero .chip.h-products { left: 4rem !important; top: calc(50% - 12rem) !important; }
+  .hero .chip.h-apps { right: 4rem !important; top: calc(50% - 15rem) !important; }
+  .hero-foot .buttons { margin-top: 2rem; }
+}
