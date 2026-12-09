@@ -35,11 +35,11 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
   const jsonLd = [
     ...pageNodes({ name: content.seoTitle, description: app.summary, crumbs: [["Apps", "/apps"], [app.name, `/apps/${app.slug}`]] }),
     {
-      "@type": "MobileApplication", name: app.name, description: app.summary, url, operatingSystem: "Android",
+      "@type": ["SoftwareApplication", "MobileApplication"], "@id": `${url}#software`, name: app.name, description: app.summary, url, operatingSystem: "Android",
       applicationCategory: content.schemaCategory, installUrl: playLink(app.packageId), image: `${siteUrl}${app.logo}`,
       screenshot: content.screens.map(([n]) => `${siteUrl}${screenSrc(app.slug, n)}`), publisher: { "@id": ids.org }, author: { "@id": ids.org },
       offers: { "@type": "Offer", price: "0", priceCurrency: "INR", url: playLink(app.packageId), availability: "https://schema.org/InStock" },
-      featureList: app.features.map((f) => f.title), inLanguage: "en", sameAs: [playLink(app.packageId)],
+      featureList: app.features.map((f) => f.title), inLanguage: "en", isAccessibleForFree: true, mainEntityOfPage: { "@id": `${url}#webpage` }, sameAs: [playLink(app.packageId)],
     },
     faqNode(content.faqs),
   ];
