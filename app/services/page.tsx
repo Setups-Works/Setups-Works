@@ -5,14 +5,15 @@ import { PosterBanner } from "@/components/sections/shared/PosterBanner";
 import { ProcessPlans } from "@/components/sections/shared/ProcessPlans";
 import { steps } from "@/data/process";
 import { JsonLd, pageMetadata, pageNodes, listNode } from "@/lib/seo";
-import { services } from "@/data/services";
+import { getCatalog } from "@/lib/content/catalog";
 
 const intro = "We design, build and support software for businesses of any size.";
 const search = { title: "Software Development Services in India", description: "Web and mobile apps, AI products, UI/UX design, e-commerce, marketing, CRM, SaaS and custom software from Setups Works in Tamil Nadu, India." };
 
 export const metadata = pageMetadata({ ...search, path: "/services" });
 
-export default function Page() {
+export default async function Page() {
+  const { services } = await getCatalog();
   return (
     <>
       <JsonLd nodes={[...pageNodes({ type: "CollectionPage", name: search.title, description: search.description, crumbs: [["Services", "/services"]] }), listNode("Services", services.map((x) => [x.name, `/services/${x.slug}`]))]} />

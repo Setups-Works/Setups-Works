@@ -9,7 +9,7 @@ import { Timeline } from "@/components/sections/shared/Timeline";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { company, founder } from "@/data/company";
 import { founderFaqs, path, profilePath, profiles } from "@/data/founder";
-import { products } from "@/data/products";
+import { getCatalog } from "@/lib/content/catalog";
 import { faqNode, filmNodes, founderNode, ids, JsonLd, pageMetadata, pageNodes } from "@/lib/seo";
 
 const title = "Nitheesh Rajendran, Founder and CEO";
@@ -21,7 +21,8 @@ export const metadata: Metadata = pageMetadata({
   profile: { firstName: "Nitheesh", lastName: "Rajendran", username: "nitheeshdr" },
 });
 
-export default function FounderPage() {
+export default async function FounderPage() {
+  const { products } = await getCatalog();
   const [page, crumbs] = pageNodes({ type: "ProfilePage", name: title, description, crumbs: [["About", "/about"], [founder.name, profilePath]] });
   return (
     <>

@@ -10,7 +10,7 @@ const crawlers = [
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: ["*", ...crawlers].map((userAgent) => ({ userAgent, allow: "/" })),
+    rules: ["*", ...crawlers].map((userAgent) => ({ userAgent, allow: "/", disallow: ["/sw-admin", "/sw-preview", "/api/"] })),
     sitemap: `${siteUrl}/sitemap.xml`,
     host: siteUrl,
   };

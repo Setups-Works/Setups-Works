@@ -5,3 +5,6 @@ node_modules
 next-env.d.ts
 *.tsbuildinfo
 .vercel
+
+# admin panel data (submissions, posts, uploads)
+.data

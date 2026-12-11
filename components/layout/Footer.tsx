@@ -1,17 +1,18 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { AppLink } from "@/components/ui/AppLink";
 import { Logo } from "@/components/ui/Logo";
-import { products } from "@/data/products";
-import { services } from "@/data/services";
+import { getCatalog } from "@/lib/content/catalog";
+import type { Catalog } from "@/lib/content/catalog";
 import { brand, description, email, github, mailto, nav, phone, playStore } from "@/data/site";
 
-const columns = [
+const columnsOf = ({ products, services }: Catalog) => [
   { title: "Products", links: products.map((p) => ({ label: p.name, href: `/products/${p.slug}` })) },
   { title: "Services", links: services.slice(0, 6).map((s) => ({ label: s.name, href: `/services/${s.slug}` })) },
   { title: "Company", links: [...nav, { label: "Team", href: "/team" }, { label: "Blog", href: "/blog" }, { label: "Start a project", href: "/start-project" }] },
 ];
 
-export function Footer() {
+export async function Footer() {
+  const columns = columnsOf(await getCatalog());
   return (
     <footer className="footer" id="contact">
       <div className="footer-about">

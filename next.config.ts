@@ -30,8 +30,6 @@ const moved: [from: string, to: string][] = [
 
 // not carried over yet: temporary, so they can come back at the same address
 const parked: [from: string, to: string][] = [
-  ["/careers", "/about"],
-  ["/careers/:slug", "/about"],
   ...[
     "postgresql-vs-mongodb", "build-ai-feature-or-use-chatgpt", "fixed-price-vs-time-and-materials", "do-you-need-microservices", "why-most-rebrands-fail",
     "how-much-does-a-website-cost-in-india", "why-your-website-is-slow", "nextjs-or-wordpress", "shopify-or-woocommerce", "seo-first-90-days-new-website", "what-devops-means-for-a-small-team",
@@ -40,7 +38,12 @@ const parked: [from: string, to: string][] = [
 ];
 
 const nextConfig: NextConfig = {
+  // image uploads in the admin panel are sent as server action requests
+  experimental: { serverActions: { bodySizeLimit: "5mb" } },
   redirects: async () => [
+    // the admin panel lives at /sw-admin; the obvious address just goes home
+    { source: "/admin", destination: "/", permanent: false },
+    { source: "/admin/:path*", destination: "/", permanent: false },
     ...moved.map(([source, destination]) => ({ source, destination, permanent: true })),
     ...parked.map(([source, destination]) => ({ source, destination, permanent: false })),
   ],

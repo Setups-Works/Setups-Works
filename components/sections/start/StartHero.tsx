@@ -4,16 +4,18 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Words } from "@/components/motion/Words";
 import { Chip } from "@/components/ui/Chip";
 import { Icon } from "@/components/ui/Icon";
-import { serviceArt, services } from "@/data/services";
+import { serviceArt } from "@/data/services";
 import { email, mailto, phone } from "@/data/site";
 import { promises } from "@/data/start";
 import { ProjectForm, unsure } from "./ProjectForm";
+import { useCatalog } from "@/lib/content/CatalogContext";
 
 /**
  * The page header in the style of the service pages: one patterned panel with the words
  * and icons on the left and the form on top of the artwork. Picking a service recolours it.
  */
 export function StartHero() {
+  const { services } = useCatalog();
   const [need, setNeed] = useState(unsure);
   const index = services.findIndex((s) => s.name === need);
   const [pattern, color] = index < 0 ? ["rings", "#1f26f0"] : serviceArt[index % serviceArt.length];

@@ -1,12 +1,14 @@
 import { Icon } from "@/components/ui/Icon";
-import { appColors, appHref, apps, playLink } from "@/data/apps";
+import { appColorOf, appHref, playLink } from "@/data/apps";
+import { getCatalog } from "@/lib/content/catalog";
 import { CardFan, type FanCard } from "./CardFan";
 
 /** Dark section: the published apps, and a fifth card for the full list so the fan is even on both sides. */
-export function AppShowcase({ allHref = "/apps", heading }: { allHref?: string; heading?: "h1" }) {
+export async function AppShowcase({ allHref = "/apps", heading }: { allHref?: string; heading?: "h1" }) {
+  const { apps } = await getCatalog();
   const cards: FanCard[] = [
     ...apps.map((a) => ({
-      key: a.slug, name: a.name, label: a.category, color: appColors[a.slug] ?? "#444", logo: a.logo, href: appHref(a),
+      key: a.slug, name: a.name, label: a.category, color: appColorOf(a), logo: a.logo, href: appHref(a),
       action: { label: "Get the app", href: playLink(a.packageId) },
     })),
     // Setups Works black and white

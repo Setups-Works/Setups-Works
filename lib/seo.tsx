@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { company, founder } from "@/data/company";
 import { birthPlace, education, films, knowsAbout, languages, profilePath, skillGroups, titles } from "@/data/founder";
 import { people } from "@/data/people";
-import { services } from "@/data/services";
+import type { Service } from "@/types";
 import { cardImage } from "@/lib/og-cards";
 import { brand, description, email, phone, siteUrl, tagline } from "@/data/site";
 
@@ -50,15 +50,21 @@ export function pageMetadata({ title, description, path, keywords, article, prof
 const postal = { "@type": "PostalAddress", streetAddress: company.address.street, addressLocality: company.address.locality, addressRegion: company.address.region, postalCode: company.address.postalCode, addressCountry: company.address.country };
 const areas = company.areaServed.map((name) => ({ "@type": "Place", name }));
 const logo = { "@type": "ImageObject", url: `${siteUrl}/icon-512.png`, width: 512, height: 512 };
+const geo = { "@type": "GeoCoordinates", latitude: company.geo.lat, longitude: company.geo.lng };
+const place = { "@type": "Place", "@id": `${siteUrl}/#place`, name: `${brand} office`, address: postal, geo, hasMap: company.map };
+const contactPoints = [
+  { "@type": "ContactPoint", contactType: "customer service", email, telephone: phone, areaServed: company.areaServed, availableLanguage: ["English", "Tamil"] },
+  { "@type": "ContactPoint", contactType: "sales", email, telephone: phone, areaServed: company.areaServed, availableLanguage: ["English", "Tamil"] },
+];
 
 /** The company, its office and the website: on every page. No self-given ratings. */
-export const siteNodes = (): Node[] => [
+export const siteNodes = (services: Service[]): Node[] => [
   {
     "@type": "Organization", "@id": ids.org, name: brand, alternateName: company.alternateName, url: siteUrl, logo, image: `${siteUrl}${shareImage.url}`,
-    description, slogan: tagline, email, telephone: phone, foundingDate: company.foundingDate, address: postal, sameAs: company.sameAs,
+    legalName: brand, description, slogan: tagline, email, telephone: phone, foundingDate: company.foundingDate, foundingLocation: { "@type": "Place", address: postal }, address: postal, location: [{ "@id": ids.local }, place], sameAs: company.sameAs,
+    brand: { "@type": "Brand", name: brand, logo: logo.url, slogan: tagline }, mainEntityOfPage: { "@id": `${siteUrl}/#webpage` }, areaServed: areas,
     founder: [{ "@id": ids.founder, "@type": "Person", name: founder.name }, ...people.filter((p) => p.name !== founder.name).map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.role }))],
-    contactPoint: { "@type": "ContactPoint", contactType: "customer service", email, telephone: phone, areaServed: company.areaServed, availableLanguage: ["English", "Tamil"] },
-    knowsAbout: services.map((s) => s.name),
+    contactPoint: contactPoints, knowsAbout: services.map((s) => s.name),
     hasOfferCatalog: {
       "@type": "OfferCatalog", name: `${brand} services`,
       itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", "@id": `${siteUrl}/services/${s.slug}#service`, name: s.name, url: `${siteUrl}/services/${s.slug}` } })),
@@ -70,8 +76,10 @@ export const siteNodes = (): Node[] => [
   },
   {
     "@type": ["LocalBusiness", "ProfessionalService"], "@id": ids.local, name: brand, url: siteUrl, logo, image: `${siteUrl}${shareImage.url}`,
-    description, email, telephone: phone, priceRange: company.priceRange, address: postal, areaServed: areas, hasMap: company.map, sameAs: company.sameAs,
-    geo: { "@type": "GeoCoordinates", latitude: company.geo.lat, longitude: company.geo.lng },
+    alternateName: company.alternateName, slogan: tagline, description, email, telephone: phone, foundingDate: company.foundingDate, priceRange: company.priceRange, address: postal, areaServed: areas, hasMap: company.map, sameAs: company.sameAs,
+    geo, location: place, contactPoint: contactPoints, founder: { "@id": ids.founder }, knowsAbout: services.map((s) => s.name), publicAccess: true, mainEntityOfPage: { "@id": `${siteUrl}/#webpage` },
+    makesOffer: services.map((s) => ({ "@type": "Offer", itemOffered: { "@id": `${siteUrl}/services/${s.slug}#service` } })),
+    identifier: { "@type": "PropertyValue", propertyID: "Google Knowledge Graph ID", value: "/g/11sddpx3pp" },
     openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: company.hours.days, opens: company.hours.opens, closes: company.hours.closes },
     parentOrganization: { "@id": ids.org },
   },

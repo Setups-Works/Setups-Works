@@ -12,31 +12,36 @@ import { PosterBanner } from "@/components/sections/shared/PosterBanner";
 import { ProcessPlans } from "@/components/sections/shared/ProcessPlans";
 import { steps } from "@/data/process";
 import { serviceContent } from "@/data/serviceContent";
-import { serviceArt, services } from "@/data/services";
 import { company } from "@/data/company";
 import { siteUrl } from "@/data/site";
 import { cardImage } from "@/lib/og-cards";
 import { faqNode, ids, JsonLd, pageMetadata, pageNodes } from "@/lib/seo";
+import { serviceArt } from "@/data/services";
+import type { Service } from "@/types";
+import { getCatalog } from "@/lib/content/catalog";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => services.map(({ slug }) => ({ slug }));
+export const generateStaticParams = async () => (await getCatalog()).services.map(({ slug }) => ({ slug }));
+
+// services added in the admin panel have no written guide, so the page uses their own text
+const contentOf = (s: Service) => serviceContent[s.slug] ?? { seoTitle: s.name, keywords: [s.name], heading: s.short, overview: [s.intro], faqs: [] as [string, string][] };
 
 const find = async (params: PageProps<"/services/[slug]">["params"]) => {
   const { slug } = await params;
-  return services.find((s) => s.slug === slug) ?? notFound();
+  return (await getCatalog()).services.find((s) => s.slug === slug) ?? notFound();
 };
 
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const service = await find(params);
-  const { seoTitle, keywords } = serviceContent[service.slug];
+  const { seoTitle, keywords } = contentOf(service);
   const description = `${service.short} ${service.intro}`;
   return pageMetadata({ title: seoTitle, description, path: `/services/${service.slug}`, keywords });
 }
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
   const service = await find(params);
-  const [pattern, color] = serviceArt[services.indexOf(service) % serviceArt.length];
-  const content = serviceContent[service.slug];
+  const { services } = await getCatalog();
+  const [pattern, color] = serviceArt[services.findIndex((s) => s.slug === service.slug) % serviceArt.length];
+  const content = contentOf(service);
   // structured data: tells search engines what the page offers and which questions it answers
   const summary = `${service.short} ${service.intro}`;
   const url = `/services/${service.slug}`;
@@ -45,7 +50,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
     { "@type": "Service", "@id": `${siteUrl}${url}#service`, name: service.name, serviceType: service.name, description: summary, url: `${siteUrl}${url}`, provider: { "@id": ids.org }, areaServed: company.areaServed, image: `${siteUrl}${cardImage(url).url}`,
       hasOfferCatalog: { "@type": "OfferCatalog", name: `${service.name}: what is included`, itemListElement: service.includes.map((f) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: f.title, description: f.text } })) },
     },
-    faqNode(content.faqs),
+    ...(content.faqs.length ? [faqNode(content.faqs)] : []),
   ];
   return (
     <>
@@ -56,7 +61,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <ServiceWork slug={service.slug} />
       <ServiceFit items={service.goodFor} />
       <ProcessPlans title="How we work" steps={steps} />
-      <ServiceFaq faqs={content.faqs} />
+      {content.faqs.length > 0 && <ServiceFaq faqs={content.faqs} />}
       <EnquiryForm key={service.slug} service={service.slug} />
       <ServiceCarousel />
       <PosterBanner />

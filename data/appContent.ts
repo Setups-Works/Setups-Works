@@ -1,3 +1,5 @@
+import type { StoreApp } from "@/types";
+
 // Page copy and screenshots for each app, taken from its Google Play listing.
 export type AppContent = {
   seoTitle: string;
@@ -9,7 +11,7 @@ export type AppContent = {
   status?: "own" | "none";
   overview: string[];
   /** screenshot descriptions, in file order: /apps/shots/<slug>-<number>.webp */
-  screens: [number, string][];
+  screens: [number | string, string][];
   faqs: [string, string][];
 };
 
@@ -118,5 +120,28 @@ export const appContent: Record<string, AppContent> = {
 };
 
 // Naazhi's store images are posters, so the phone screen was cut out of each
-export const screenSrc = (slug: string, n: number) =>
-  slug === "naazhi" ? `/apps/shots/naazhi-screen-${n}.jpg` : `/apps/shots/${slug}-${n}.webp`;
+export const screenSrc = (slug: string, n: number | string) =>
+  typeof n === "string" ? n : slug === "naazhi" ? `/apps/shots/naazhi-screen-${n}.jpg` : `/apps/shots/${slug}-${n}.webp`;
+
+type AppText = { slug: string; name: string; category: string; summary: string; page?: StoreApp["page"] };
+
+/** The page text for an app: what was set in the admin, else the written guide, else a plain page built from the app's own text. */
+export const appContentOf = (a: AppText): AppContent => {
+  const base = appContent[a.slug] ?? { seoTitle: `${a.name}: ${a.category} app`, keywords: [a.name], schemaCategory: "Application", heading: a.name, overview: [a.summary], screens: [], faqs: [] };
+  const p = a.page;
+  if (!p) return base;
+  return {
+    ...base,
+    seoTitle: p.seoTitle || base.seoTitle,
+    heading: p.heading || base.heading,
+    overview: p.overview?.length ? p.overview : base.overview,
+    screens: p.screens ?? base.screens,
+    faqs: p.faqs ?? base.faqs,
+  };
+};
+
+/** What the admin editor starts from: the page as it is now, with every screenshot as an image address. */
+export const appPageForEditing = (a: AppText): NonNullable<StoreApp["page"]> => {
+  const c = appContentOf(a);
+  return { seoTitle: c.seoTitle, heading: c.heading, overview: c.overview, screens: c.screens.map(([n, alt]) => [screenSrc(a.slug, n), alt]), faqs: c.faqs };
+};

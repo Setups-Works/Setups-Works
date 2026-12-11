@@ -1,13 +1,13 @@
 // RSS feed of the blog, so readers and search engines hear about new articles.
-import { posts } from "@/data/blog";
+import { getPosts } from "@/lib/content/blog";
 import { brand, siteUrl } from "@/data/site";
 
 export const dynamic = "force-static";
 
 const safe = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-export function GET() {
-  const items = posts.map((p) => `    <item>
+export async function GET() {
+  const items = (await getPosts()).map((p) => `    <item>
       <title>${safe(p.title)}</title>
       <link>${siteUrl}/blog/${p.slug}</link>
       <guid>${siteUrl}/blog/${p.slug}</guid>

@@ -4,14 +4,14 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { MiniIcons } from "@/components/ui/MiniIcons";
-import { products } from "@/data/products";
-import { services } from "@/data/services";
+import { useCatalog } from "@/lib/content/CatalogContext";
 
 const pop = { type: "spring", stiffness: 110, damping: 14 } as const;
 const seen = { once: true, amount: 0.2 };
 
 /** The two halves of the company, side by side: our own products and our services. */
 export function OfferDuo() {
+  const { products, services } = useCatalog();
   return (
     <section className="section duo">
       <Reveal className="duo-card own" y={80}>

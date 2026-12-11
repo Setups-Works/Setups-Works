@@ -1,7 +1,8 @@
 "use client";
 import { useDeck } from "@/hooks/useDeck";
 import { CardFace } from "./CardFace";
-import { galleryCards } from "./cards";
+import { useCatalog } from "@/lib/content/CatalogContext";
+import { liveGalleryCards } from "./cards";
 import { galleryLayouts } from "./geometry";
 import { Statement } from "./Statement";
 import { useCardEntrance } from "./useCardEntrance";
@@ -10,6 +11,7 @@ import { Vision } from "./Vision";
 
 /** The statement and the services folder share one deck of cards. */
 export function StatementVision() {
+  const catalog = useCatalog();
   const folder = useFolder();
   const deck = useDeck(galleryLayouts);
   const ref = useCardEntrance();
@@ -20,7 +22,7 @@ export function StatementVision() {
         <Statement />
         <Vision ref={folder} />
         <div className="deck-layer" aria-hidden="true">
-          {galleryCards.map((c) => (
+          {liveGalleryCards(catalog).map((c) => (
             <div className="deck-card tall" key={c?.slug ?? "note"}>
               <CardFace service={c} />
             </div>

@@ -3,9 +3,9 @@ import { useRef } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { AppLink } from "@/components/ui/AppLink";
 import { Icon } from "@/components/ui/Icon";
-import { projects } from "@/data/projects";
 import { useGsap } from "@/hooks/useGsap";
 import { gsap } from "@/lib/motion";
+import { useCatalog } from "@/lib/content/CatalogContext";
 
 // the list is laid out four times; the strip loops after two, so a half is always wider than the screen
 const copies = [0, 1, 2, 3];
@@ -19,6 +19,7 @@ const chevron = (d: string) => (
 
 /** "Trusted by" strip: client names drifting sideways, with arrows to step along. */
 export function ClientStrip() {
+  const { projects } = useCatalog();
   const loop = useRef<gsap.core.Tween>(null);
   const ref = useGsap<HTMLElement>((el) => {
     const duration = projects.length * 2 * SECONDS_PER_NAME;

@@ -1,0 +1,149 @@
+/* careers: jobs notice, internship tiles, role facts and the apply box */
+.careers-block { padding-top: 6rem; }
+.careers-head { text-align: center; margin-bottom: 5rem; }
+.careers-sub { max-width: 52rem; margin: 1.6rem auto 0; color: #555; }
+
+.jobs-card { display: flex; align-items: center; gap: 3rem; padding: 4rem 4.4rem; border-radius: 2.4rem; background: #fff; box-shadow: 0 0.8rem 3rem rgb(0 0 0 / 0.05); }
+.jobs-card > div { flex: 1; }
+.jobs-card p { margin-top: 0.8rem; max-width: 56rem; color: #555; }
+.jobs-ico { display: grid; place-items: center; flex: none; width: 8rem; height: 8rem; border-radius: 2.2rem; background: #efefef; font-size: 3.6rem; }
+.jobs-badge { flex: none; padding: 1rem 2.2rem; border-radius: 10rem; background: var(--ink); color: #fff; font-weight: 600; font-size: max(1.4rem, 12px); }
+
+.role-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4rem 2.4rem; }
+.role-item, .service-item.role-item { display: block; width: 100%; }
+.role-item .service-art { aspect-ratio: 1 / 0.55; border-radius: 2rem; transition: translate 0.35s; }
+.role-item .service-art i { width: 11rem; height: 11rem; border-radius: 3rem; font-size: 5.4rem; }
+.role-item:hover .service-art { translate: 0 -0.8rem; }
+.role-item b { display: block; margin: 2rem 0 0; font-size: 3rem; letter-spacing: -0.04em; line-height: 1.1; }
+.role-item p { margin: 0.8rem 0 0; color: #555; }
+.role-item small { display: inline-block; margin-top: 1.2rem; font-weight: 600; font-size: max(1.4rem, 12px); }
+
+.role-facts { padding-top: 6rem; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+.facts div { padding: 2.4rem 2.8rem; border-radius: 2rem; background: #fff; box-shadow: 0 0.6rem 2.4rem rgb(0 0 0 / 0.04); }
+.facts dt { font-size: max(1.2rem, 10px); font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #777; }
+.facts dd { margin-top: 0.8rem; font-size: 2.2rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+
+.role-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.role-lists .block { padding: 0; }
+
+
+@media (max-width: 767px) {
+  .jobs-card { flex-direction: column; align-items: flex-start; padding: 3rem 2.4rem; gap: 2rem; }
+  .role-tiles, .facts, .role-lists,   .role-item .service-art { aspect-ratio: 1 / 0.7; }
+    }
+.facts dd::first-letter { text-transform: uppercase; }
+
+.apply-form-box { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
+.apply-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.enquiry-form .apply-agree { display: flex; align-items: flex-start; gap: 1rem; font-weight: 500; }
+.enquiry-form .apply-agree input { width: auto; margin-top: 0.4rem; }
+.enquiry-form input[type="file"] { padding: 1.1rem 1.2rem; }
+.apply-done { display: grid; align-content: center; justify-items: start; gap: 1.6rem; }
+.apply-done h3 { font-size: 3.6rem; }
+.apply-error { color: #b3261e; }
+@media (max-width: 767px) { .apply-form-box { grid-template-columns: minmax(0, 1fr); } }
+
+/* a role as a job posting: sections left, sticky summary right */
+.job { display: grid; grid-template-columns: minmax(0, 1fr) 34rem; gap: 6rem; align-items: start; padding-top: 9rem; }
+.job-nav { position: sticky; top: 10.4rem; z-index: 5; display: flex; gap: 0.6rem; overflow-x: auto; margin-bottom: 4rem; padding: 0.8rem; border-radius: 10rem; background: rgb(255 255 255 / 0.9); backdrop-filter: blur(1rem); box-shadow: 0 0.4rem 2rem rgb(0 0 0 / 0.06); scrollbar-width: none; }
+.job-nav a { flex: none; padding: 0.8rem 1.6rem; border-radius: 10rem; font-size: max(1.3rem, 12px); font-weight: 550; white-space: nowrap; }
+.job-nav a { transition: background 0.2s, color 0.2s; }
+.job-nav a:hover { background: #efefef; }
+.job-nav a.active { background: var(--ink); color: #fff; }
+.job-sec { padding: 4.4rem 0; border-top: 1px solid #e2e2e2; scroll-margin-top: 14rem; }
+.job-sec:first-of-type { border-top: 0; padding-top: 1rem; }
+.job-sec h2 { margin-bottom: 2rem; font-size: 3.6rem; }
+.job-sec > p { max-width: 70rem; margin-top: 1.4rem; color: #444; }
+.job-lead { font-size: 2.4rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; color: var(--ink) !important; }
+.job-sub { margin: 3.2rem 0 1.4rem; font-size: 2rem; letter-spacing: -0.03em; }
+
+.job-list { display: grid; gap: 1.2rem; }
+.job-list li { display: grid; gap: 0.4rem; padding: 2rem 2.4rem; border-radius: 1.8rem; background: #fff; }
+.job-list b { font-size: 2rem; letter-spacing: -0.02em; }
+.job-list span { color: #555; }
+.job-list.numbered { counter-reset: item; }
+.job-list.numbered li { position: relative; padding-left: 7.4rem; }
+.job-list.numbered li::before { counter-increment: item; content: counter(item, decimal-leading-zero); position: absolute; left: 2.4rem; top: 2rem; font-weight: 700; font-size: 1.8rem; color: #98211c; }
+.job-list.check li { grid-template-columns: 2.4rem 1fr; align-items: start; gap: 1.4rem; padding: 1.6rem 2.4rem; }
+.job-list.check li svg { margin-top: 0.3rem; font-size: 2.2rem; color: #c2440c; }
+.job-list.check li span { color: var(--ink); }
+.job-list.dot li { padding: 0.4rem 0 0.4rem 2.4rem; position: relative; background: none; color: #444; }
+.job-list.dot li::before { content: ""; position: absolute; left: 0.4rem; top: 1.3rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--ink); }
+.job-list.dot { gap: 0.4rem; }
+
+.job-products { display: grid; gap: 1.4rem; margin-top: 2.4rem; }
+.job-product { display: flex; gap: 2.4rem; padding: 2.8rem; border-radius: 2rem; background: #fff; box-shadow: 0 0.6rem 2.4rem rgb(0 0 0 / 0.04); }
+.job-product .mark { width: 7.4rem; height: 7.4rem; border-radius: 2rem; }
+.job-product h3 { font-size: 2.4rem; letter-spacing: -0.03em; }
+.job-product h3 small { margin-left: 1rem; font-size: max(1.3rem, 12px); font-weight: 500; letter-spacing: 0; color: #777; }
+.job-product .work { margin-top: 1rem; color: var(--ink); }
+.job-product .about { margin-top: 0.8rem; color: #666; font-size: max(1.4rem, 13px); }
+.job-product .tags { margin-top: 1.6rem; }
+.job-link { display: inline-block; margin-top: 1.6rem; font-weight: 600; }
+
+.job-weeks { display: grid; gap: 1.2rem; }
+.job-weeks li { display: grid; grid-template-columns: 11rem 1fr; gap: 2rem; padding: 2.2rem 2.4rem; border-radius: 1.8rem; background: #fff; }
+.job-weeks li > span { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: max(1.3rem, 12px); color: #98211c; padding-top: 0.4rem; }
+.job-weeks b { font-size: 2rem; letter-spacing: -0.02em; }
+.job-weeks p { margin-top: 0.4rem; color: #555; }
+.job-note { margin-top: 2.4rem; padding: 2rem 2.4rem; border-radius: 1.8rem; background: #f0f98c; }
+
+.job-aside { position: sticky; top: 12rem; }
+.job-card { padding: 2.8rem; border-radius: 2.4rem; background: #fff; box-shadow: 0 1rem 4rem rgb(0 0 0 / 0.08); }
+.job-card h2 { margin-bottom: 1.8rem; font-size: 2.6rem; }
+.job-card dl { margin: 2rem 0 0; display: grid; }
+.job-card dl div:last-child { padding-bottom: 0; }
+.job-card dl div { padding: 1.1rem 0; border-top: 1px solid #ececec; }
+.job-card dt { font-size: max(1.2rem, 10px); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #888; }
+.job-card dd { margin-top: 0.3rem; font-weight: 550; }
+.job-card .btn { display: flex; width: 100%; max-width: 30rem; height: 5rem; font-weight: 600; }
+.job-card .btn::after { content: "→"; margin-left: 0.8rem; transition: translate 0.25s; }
+.job-card .btn:hover::after { translate: 0.4rem 0; }
+.job-card p { margin-top: 1.8rem; font-size: max(1.3rem, 12px); color: #666; }
+.job-card p a { font-weight: 600; color: var(--ink); }
+
+@media (max-width: 1000px) {
+  .job { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .job-aside { position: static; order: -1; }
+}
+@media (max-width: 767px) {
+  .job-nav { top: 7rem; }
+  .job-sec h2 { font-size: 3rem; }
+  .job-product { flex-direction: column; padding: 2.2rem; }
+  .job-weeks li { grid-template-columns: 1fr; gap: 0.6rem; }
+  .job-list.numbered li { padding-left: 6rem; }
+}
+
+.area-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+.area-card { display: flex; flex-direction: column; padding: 3rem; border-radius: 2.2rem; background: #fff; box-shadow: 0 0.6rem 2.4rem rgb(0 0 0 / 0.04); transition: translate 0.3s, box-shadow 0.3s; }
+.area-card:hover { translate: 0 -0.6rem; box-shadow: 0 1.4rem 3.6rem rgb(0 0 0 / 0.1); }
+.area-card .mark { width: 6.4rem; height: 6.4rem; border-radius: 1.8rem; margin-bottom: 2rem; }
+.area-card h3 { font-size: 2.6rem; letter-spacing: -0.04em; }
+.area-card small { margin-top: 0.2rem; color: #777; font-weight: 500; }
+.area-card p { margin: 1.2rem 0 1.8rem; color: #555; font-size: max(1.4rem, 13px); }
+.area-card .tags { margin-top: auto; }
+@media (max-width: 1000px) { .area-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 767px) { .area-grid { grid-template-columns: 1fr; } }
+
+/* the role header becomes the application form */
+.service-art.svc-panel.apply-panel { display: block; min-height: 0; padding: 5rem 6rem 6rem; }
+.apply-panel::before { background: linear-gradient(var(--panel-color) 30%, transparent 100%); }
+.apply-panel > * { position: relative; }
+.apply-panel-head .svc-back { position: static; display: inline-block; margin-bottom: 3rem; color: #fff; font-weight: 550; opacity: 0.85; }
+.apply-panel-head .svc-back:hover { opacity: 1; }
+.apply-panel-head h1 { max-width: 80rem; margin-top: 0.4rem; font-size: 5.4rem; }
+.apply-panel-head p:last-child { max-width: 56rem; margin-top: 1.6rem; opacity: 0.92; }
+.apply-panel-card.enquiry-box { display: block; margin-top: 4rem; box-shadow: 0 2.4rem 6rem rgb(0 0 0 / 0.25); color: var(--ink); }
+.apply-panel-card .enquiry-form { padding: 4.4rem 4.8rem 5rem; }
+
+.apply-cta { display: flex; align-items: center; justify-content: space-between; gap: 4rem; padding: 5rem 6rem; border-radius: 2.8rem; background: #f0f98c; }
+.apply-cta h2 { max-width: 60rem; font-size: 4rem; }
+.apply-cta p { margin-top: 1rem; }
+@media (max-width: 767px) {
+  .service-art.svc-panel.apply-panel { padding: 3rem 1.6rem 2.4rem; }
+  .apply-panel-head h1 { font-size: 4rem; }
+  .apply-panel-card .enquiry-form { padding: 2.4rem 1.8rem 3rem; }
+  .apply-cta { flex-direction: column; align-items: flex-start; padding: 3.4rem 2.4rem; }
+  .apply-cta h2 { font-size: 3.2rem; }
+}

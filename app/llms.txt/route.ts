@@ -1,17 +1,16 @@
 // A plain summary of the company for language models, built from the same data as the pages.
-import { apps } from "@/data/apps";
-import { posts } from "@/data/blog";
+import { getPosts } from "@/lib/content/blog";
+import { getCatalog } from "@/lib/content/catalog";
 import { company, founder } from "@/data/company";
-import { products } from "@/data/products";
-import { projects } from "@/data/projects";
-import { services } from "@/data/services";
 import { brand, description, email, phone, siteUrl } from "@/data/site";
 
 export const dynamic = "force-static";
 
 const list = (items: [name: string, path: string, text: string][]) => items.map(([name, path, text]) => `- [${name}](${siteUrl}${path}): ${text}`).join("\n");
 
-export function GET() {
+export async function GET() {
+  const posts = await getPosts();
+  const { apps, products, projects, services } = await getCatalog();
   const body = `# ${brand}
 
 > ${description}

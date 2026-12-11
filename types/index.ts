@@ -41,10 +41,21 @@ export type StoreApp = Brandable & {
   category: string;
   summary: string;
   packageId: string;
+  /** the strong colour of the app's card and page header; falls back to a built-in table */
+  accent?: string;
   features: Feature[];
   /** set when the app also has a product page */
   productPage?: string;
   source?: string;
+  /** text and screenshots of the app page, set from the admin panel; anything left out falls back to the written guide */
+  page?: {
+    seoTitle?: string;
+    heading?: string;
+    overview?: string[];
+    /** image address and description, in order */
+    screens?: [string, string][];
+    faqs?: [string, string][];
+  };
 };
 
 export type Service = Brandable & {

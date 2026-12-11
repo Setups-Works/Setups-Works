@@ -2,9 +2,9 @@
 import { useState, type CSSProperties } from "react";
 import { AppLink } from "@/components/ui/AppLink";
 import { Chip } from "@/components/ui/Chip";
-import { products } from "@/data/products";
 import { useGsap } from "@/hooks/useGsap";
 import { gsap, reduced, ScrollTrigger } from "@/lib/motion";
+import { useCatalog } from "@/lib/content/CatalogContext";
 
 const chevron = (d: string) => (
   <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
@@ -17,6 +17,7 @@ const chevron = (d: string) => (
  * The section is tall and its screen is sticky, so scrolling moves through the slides.
  */
 export function ProductSpotlight() {
+  const { products } = useCatalog();
   const [index, setIndex] = useState(0);
   const product = products[index];
   const { headline, color, image } = product.banner;

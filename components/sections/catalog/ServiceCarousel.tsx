@@ -4,8 +4,9 @@ import { Reveal } from "@/components/motion/Reveal";
 import { AppLink } from "@/components/ui/AppLink";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { serviceArt, services } from "@/data/services";
+import { serviceArt } from "@/data/services";
 import { useDragScroll } from "@/hooks/useDragScroll";
+import { useCatalog } from "@/lib/content/CatalogContext";
 
 const chevron = (d: string) => (
   <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
@@ -15,6 +16,7 @@ const chevron = (d: string) => (
 
 /** Home page services: copy and arrows on the left, a sideways row of square tiles on the right (drag, swipe or arrows). */
 export function ServiceCarousel() {
+  const { services } = useCatalog();
   const track = useRef<HTMLDivElement>(null);
   const dragging = useDragScroll(track, ".service-item");
   // `at` is how far along the row we are (0 to 1); `size` is the share of it on screen

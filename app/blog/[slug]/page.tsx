@@ -3,16 +3,18 @@ import { notFound } from "next/navigation";
 import { PostCards } from "@/components/sections/blog/PostCards";
 import { PosterBanner } from "@/components/sections/shared/PosterBanner";
 import { AppLink } from "@/components/ui/AppLink";
-import { categoryColors, postDate, posts } from "@/data/blog";
+import { categoryColors, postDate } from "@/data/blog";
 import { brand, siteUrl } from "@/data/site";
+import { getPost, getPosts } from "@/lib/content/blog";
+import { cardImage } from "@/lib/og-cards";
 import { ids, JsonLd, pageMetadata, pageNodes } from "@/lib/seo";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => posts.map(({ slug }) => ({ slug }));
+// articles added in the admin panel are built the first time they are visited
+export const generateStaticParams = async () => (await getPosts()).map(({ slug }) => ({ slug }));
 
 const find = async (params: PageProps<"/blog/[slug]">["params"]) => {
   const { slug } = await params;
-  return posts.find((p) => p.slug === slug) ?? notFound();
+  return (await getPost(slug)) ?? notFound();
 };
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
@@ -22,13 +24,13 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const post = await find(params);
-  const related = posts.filter((p) => p.slug !== post.slug).sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category)).slice(0, 3);
+  const related = (await getPosts()).filter((p) => p.slug !== post.slug).sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category)).slice(0, 3);
   const url = `/blog/${post.slug}`;
   const jsonLd = [
     ...pageNodes({ name: post.title, description: post.seoDescription, crumbs: [["Blog", "/blog"], [post.title, url]] }),
     {
       "@type": "BlogPosting", headline: post.title, description: post.seoDescription, url: `${siteUrl}${url}`, mainEntityOfPage: { "@id": `${siteUrl}${url}#webpage` },
-      datePublished: post.publishedAt, dateModified: post.publishedAt, keywords: post.tags.join(", "), articleSection: post.category, inLanguage: "en", wordCount: post.content.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length, image: `${siteUrl}/og/blog--${post.slug}.png`,
+      datePublished: post.publishedAt, dateModified: post.updatedAt, keywords: post.tags.join(", "), articleSection: post.category, inLanguage: "en", wordCount: post.content.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length, image: `${siteUrl}${cardImage(url).url}`,
       author: { "@type": "Organization", "@id": ids.org, name: brand, url: siteUrl }, publisher: { "@id": ids.org },
     },
   ];

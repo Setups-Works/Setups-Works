@@ -6,20 +6,22 @@ import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { projects } from "@/data/projects";
 import { useGsap } from "@/hooks/useGsap";
 import { gsap, reduced } from "@/lib/motion";
 import { ProjectCard } from "./ProjectCard";
+import { useCatalog } from "@/lib/content/CatalogContext";
 
-const bySlug = (slug: string) => projects.find((p) => p.slug === slug)!;
-// the first card on the left shuffles through these; each project also has its own card
-const stacked = projects.filter((p) => p.slug !== "falcon-logistics");
-const left = ["elephant-studio", "naturesjoy-store"].map(bySlug);
-const right = ["falcon-logistics", "ru-enterprises", "dragon-ryu-arts-academy"].map(bySlug);
 const posters = ["#f29a0c", "#2f8f4e", "#e0457b", "#4a2fd0"];
 
 /** Home page client work: two staggered columns, a shuffling stack and then a card per project. */
 export function ProjectStory({ more = true }: { more?: boolean }) {
+  const { projects } = useCatalog();
+  // the columns favour these clients; any that have been removed are skipped
+  const pick = (slugs: string[]) => slugs.map((slug) => projects.find((p) => p.slug === slug)).filter((p): p is (typeof projects)[number] => Boolean(p));
+  // the first card on the left shuffles through these; each project also has its own card
+  const stacked = projects.filter((p) => p.slug !== "falcon-logistics");
+  const left = pick(["elephant-studio", "naturesjoy-store"]);
+  const right = pick(["falcon-logistics", "ru-enterprises", "dragon-ryu-arts-academy"]);
   const [top, setTop] = useState(0);
   const [paused, setPaused] = useState(false);
   const current = stacked[top];

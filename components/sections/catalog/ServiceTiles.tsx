@@ -1,10 +1,12 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { AppLink } from "@/components/ui/AppLink";
 import { Icon } from "@/components/ui/Icon";
-import { serviceArt, services } from "@/data/services";
+import { serviceArt } from "@/data/services";
+import { getCatalog } from "@/lib/content/catalog";
 
 /** Every service as the patterned square tiles of the home page row, three across. */
-export function ServiceTiles() {
+export async function ServiceTiles() {
+  const { services } = await getCatalog();
   return (
     <section className="section service-tiles" id="all-services">
       {services.map((s, i) => {

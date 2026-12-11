@@ -6,7 +6,8 @@ import { Chip } from "@/components/ui/Chip";
 import { MiniIcons } from "@/components/ui/MiniIcons";
 import { useArrived } from "@/hooks/useArrived";
 import { CardFace } from "./CardFace";
-import { galleryCards } from "./cards";
+import { useCatalog } from "@/lib/content/CatalogContext";
+import { galleryCards, liveGalleryCards } from "./cards";
 import { Folder } from "./Folder";
 import { stair } from "./geometry";
 import { Pile } from "./Pile";
@@ -27,6 +28,7 @@ function above(i: number) {
 
 /** Tall track + sticky screen: it holds still while the folder assembles. */
 export function Vision({ ref }: { ref: Ref<HTMLDivElement> }) {
+  const catalog = useCatalog();
   const [chips, arrived] = useArrived();
   return (
     <div className="vision-track" ref={ref}>
@@ -55,7 +57,7 @@ export function Vision({ ref }: { ref: Ref<HTMLDivElement> }) {
           <Folder />
         </div>
         <div className="folder-window" aria-hidden="true">
-          {galleryCards.map((c) => (
+          {liveGalleryCards(catalog).map((c) => (
             <div className="fcard" key={c?.slug ?? "note"}><CardFace service={c} /></div>
           ))}
         </div>

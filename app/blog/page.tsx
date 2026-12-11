@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PostCards } from "@/components/sections/blog/PostCards";
 import { PageIntro } from "@/components/sections/shared/PageIntro";
 import { PosterBanner } from "@/components/sections/shared/PosterBanner";
-import { posts } from "@/data/blog";
+import { getPosts } from "@/lib/content/blog";
 import { brand } from "@/data/site";
 import { siteUrl } from "@/data/site";
 import { ids, JsonLd, pageMetadata, pageNodes, listNode } from "@/lib/seo";
@@ -15,9 +15,8 @@ export const metadata = {
   alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/feed.xml" } },
 };
 
-const latest = [...posts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
-
-export default function BlogPage() {
+export default async function BlogPage() {
+  const latest = await getPosts();
   return (
     <>
       <JsonLd nodes={[...pageNodes({ type: "CollectionPage", name: title, description: description, crumbs: [["Blog", "/blog"]] }), listNode("Articles", latest.map((p) => [p.title, `/blog/${p.slug}`])), {

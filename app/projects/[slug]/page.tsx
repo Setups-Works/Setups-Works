@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ContactBanner } from "@/components/sections/shared/ContactBanner";
-import { FeatureGrid } from "@/components/sections/shared/FeatureGrid";
-import { ListBlock } from "@/components/sections/shared/ListBlock";
-import { PageHeader } from "@/components/sections/shared/PageHeader";
-import { projects } from "@/data/projects";
+import { ProjectView } from "@/components/sections/catalog/EntryViews";
 import { siteUrl } from "@/data/site";
 import { ids, JsonLd, pageMetadata, pageNodes } from "@/lib/seo";
+import { getCatalog } from "@/lib/content/catalog";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
+export const generateStaticParams = async () => (await getCatalog()).projects.map(({ slug }) => ({ slug }));
 
 const find = async (params: PageProps<"/projects/[slug]">["params"]) => {
   const { slug } = await params;
-  return projects.find((p) => p.slug === slug) ?? notFound();
+  return (await getCatalog()).projects.find((p) => p.slug === slug) ?? notFound();
 };
 
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
@@ -32,17 +28,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           { "@type": "CreativeWork", name: project.name, description: project.summary, url: `${siteUrl}${url}`, genre: project.kind, keywords: project.stack.join(", "), creator: { "@id": ids.org }, about: project.built.map((f) => f.title), ...(project.url ? { sameAs: [project.url] } : {}) },
         ]}
       />
-      <PageHeader
-        back={{ label: "All projects", href: "/projects" }}
-        item={project}
-        eyebrow={project.kind.toUpperCase()}
-        title={project.name}
-        intro={project.summary}
-        actions={project.url ? [{ label: "Visit website", href: project.url }] : undefined}
-      />
-      <FeatureGrid title="What we built" features={project.built} />
-      <ListBlock title="Built with" items={project.stack} />
-      <ContactBanner />
+      <ProjectView project={project} />
     </>
   );
 }

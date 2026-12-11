@@ -73,6 +73,8 @@ export const apps: StoreApp[] = [
 export const appHref = (app: StoreApp) => `/apps/${app.slug}`;
 
 // the main colour of each app logo, used for its card
+export const appColorOf = (app: StoreApp) => app.accent ?? appColors[app.slug] ?? "#444";
+
 export const appColors: Record<string, string> = {
   naazhi: "#23543e", "ai-expense-tracker": "#1b1b1d", "kids-word-puzzle": "#d68f00", "ultimate-maths-quiz": "#3590ee",
 };

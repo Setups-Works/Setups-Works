@@ -4,6 +4,8 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { CatalogProvider } from "@/lib/content/CatalogContext";
+import { getCatalog } from "@/lib/content/catalog";
 import { brand, description, siteUrl, tagline } from "@/data/site";
 import { JsonLd, shareImage, siteNodes } from "@/lib/seo";
 
@@ -27,12 +29,13 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#f6f6f6" };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const catalog = await getCatalog();
   return (
     <html lang="en">
       <body>
-        <JsonLd nodes={siteNodes()} />
-        <SiteShell>{children}</SiteShell>
+        <JsonLd nodes={siteNodes(catalog.services)} />
+        <CatalogProvider value={catalog}><SiteShell>{children}</SiteShell></CatalogProvider>
       </body>
     </html>
   );

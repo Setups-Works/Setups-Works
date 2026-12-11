@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ProductShowcase } from "@/components/sections/catalog/ProductShowcase";
 import { PosterBanner } from "@/components/sections/shared/PosterBanner";
 import { ShowCards } from "@/components/sections/shared/ShowCards";
-import { products } from "@/data/products";
+import { getCatalog } from "@/lib/content/catalog";
 import { JsonLd, pageMetadata, pageNodes, listNode } from "@/lib/seo";
 
 const intro = "A workspace, an open-source app store, analytics for online stores and a coding practice lab.";
@@ -10,7 +10,8 @@ const search = { title: "Our Software Products: Naazhi, GetFoss and More", descr
 
 export const metadata = pageMetadata({ ...search, path: "/products" });
 
-export default function Page() {
+export default async function Page() {
+  const { products } = await getCatalog();
   return (
     <>
       <JsonLd nodes={[...pageNodes({ type: "CollectionPage", name: search.title, description: search.description, crumbs: [["Products", "/products"]] }), listNode("Products", products.map((x) => [x.name, `/products/${x.slug}`]))]} />

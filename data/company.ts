@@ -21,6 +21,8 @@ export const company = {
     "https://open.spotify.com/show/033X7FZ7Z2eoDwq5wj60y9",
     "https://podcasts.apple.com/us/podcast/setups-works/id6795401285",
     "https://share.google/Du9pH2y5ZFtvl847t",
+    "https://share.google/gxz4cE0CGkwoiqvw0",
+    "https://www.google.com/search?kgmid=/g/11sddpx3pp",
     "https://maps.google.com/?cid=12795956607791697816",
     "https://www.wikidata.org/wiki/Q140500419",
     "https://www.crunchbase.com/organization/setups-works",
