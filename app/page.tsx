@@ -5,6 +5,7 @@ import { ServiceCarousel } from "@/components/sections/catalog/ServiceCarousel";
 import { HeroShowcase } from "@/components/sections/hero/HeroShowcase";
 import { Among } from "@/components/sections/shared/Among";
 import { ClientStrip } from "@/components/sections/shared/ClientStrip";
+import { HostingPartner } from "@/components/sections/shared/HostingPartner";
 import { OfferDuo } from "@/components/sections/shared/OfferDuo";
 import { PosterBanner } from "@/components/sections/shared/PosterBanner";
 import { ProcessPlans } from "@/components/sections/shared/ProcessPlans";
@@ -35,6 +36,7 @@ export default function HomePage() {
       <Team />
       <PosterBanner />
       <OfferDuo />
+      <HostingPartner />
     </>
   );
 }
