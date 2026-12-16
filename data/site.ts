@@ -15,6 +15,12 @@ export const phone = "+91 6383984698";
 export const github = "https://github.com/Setups-Works";
 export const playStore = "https://play.google.com/store/apps/dev?id=5478157836712207943";
 
+export const socials: [label: string, url: string][] = [
+  ["X", "https://x.com/setupsworks"],
+  ["LinkedIn", "https://linkedin.com/company/setups-works"],
+  ["Instagram", "https://instagram.com/setups.works"],
+];
+
 export const mailto = (subject: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 
 export const nav: NavLink[] = [

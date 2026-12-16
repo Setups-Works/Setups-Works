@@ -6,7 +6,7 @@ import { PageIntro } from "@/components/sections/shared/PageIntro";
 import { PosterBanner } from "@/components/sections/shared/PosterBanner";
 import { Timeline } from "@/components/sections/shared/Timeline";
 import { journey, values } from "@/data/about";
-import { JsonLd, pageMetadata, pageNodes } from "@/lib/seo";
+import { ids, JsonLd, pageMetadata, pageNodes } from "@/lib/seo";
 
 const title = "About Us: Product and Software Company in India";
 const description =
@@ -15,9 +15,10 @@ const description =
 export const metadata = pageMetadata({ title, description, path: "/about", keywords: ["about Setups Works", "software company India", "product and service company"] });
 
 export default function AboutPage() {
+  const [page, crumbs] = pageNodes({ type: "AboutPage", name: title, description, crumbs: [["About", "/about"]] });
   return (
     <>
-      <JsonLd nodes={pageNodes({ type: "AboutPage", name: title, description, crumbs: [["About", "/about"]] })} />
+      <JsonLd nodes={[{ ...page, mainEntity: { "@id": ids.org } }, crumbs]} />
       <PageIntro
         icon="layers"
         eyebrow={["OUR", "STORY"]}

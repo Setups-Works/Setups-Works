@@ -11,7 +11,6 @@ type Node = Record<string, unknown>;
 
 export const ids = {
   org: `${siteUrl}/#organization`,
-  local: `${siteUrl}/#localbusiness`,
   site: `${siteUrl}/#website`,
   founder: `${siteUrl}/#founder`,
 };
@@ -57,13 +56,27 @@ const contactPoints = [
   { "@type": "ContactPoint", contactType: "sales", email, telephone: phone, areaServed: company.areaServed, availableLanguage: ["English", "Tamil"] },
 ];
 
-/** The company, its office and the website: on every page. No self-given ratings. */
+/** The same IDs Wikidata and Google hold, so each entity can be matched to its record. */
+const identifiers = ({ wikidataId, knowledgeGraphId }: { wikidataId: string; knowledgeGraphId: string }) => [
+  { "@type": "PropertyValue", propertyID: "Wikidata", value: wikidataId, url: `https://www.wikidata.org/wiki/${wikidataId}` },
+  { "@type": "PropertyValue", propertyID: "Google Knowledge Graph ID", value: knowledgeGraphId, url: `https://www.google.com/search?kgmid=${knowledgeGraphId}` },
+];
+
+/** The founder wherever the company names them, enough to identify them on any page. */
+const founderRef = () => ({ "@type": "Person", "@id": ids.founder, name: founder.name, alternateName: founder.alternateName, url: `${siteUrl}${profilePath}`, sameAs: founder.sameAs, identifier: identifiers(founder) });
+
+/**
+ * The company and the website: on every page. The office is part of the company's own entry,
+ * so search engines see one Setups Works rather than two. No self-given ratings.
+ */
 export const siteNodes = (services: Service[]): Node[] => [
   {
-    "@type": "Organization", "@id": ids.org, name: brand, alternateName: company.alternateName, url: siteUrl, logo, image: `${siteUrl}${shareImage.url}`,
-    legalName: brand, description, slogan: tagline, email, telephone: phone, foundingDate: company.foundingDate, foundingLocation: { "@type": "Place", address: postal }, address: postal, location: [{ "@id": ids.local }, place], sameAs: company.sameAs,
-    brand: { "@type": "Brand", name: brand, logo: logo.url, slogan: tagline }, mainEntityOfPage: { "@id": `${siteUrl}/#webpage` }, areaServed: areas,
-    founder: [{ "@id": ids.founder, "@type": "Person", name: founder.name }, ...people.filter((p) => p.name !== founder.name).map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.role }))],
+    "@type": ["Organization", "LocalBusiness", "ProfessionalService"], "@id": ids.org, name: brand, legalName: brand, alternateName: company.alternateName, url: siteUrl, logo, image: `${siteUrl}${shareImage.url}`,
+    description, disambiguatingDescription: company.summary, slogan: tagline, email, telephone: phone, identifier: identifiers(company), sameAs: company.sameAs,
+    foundingDate: company.foundingDate, foundingLocation: { "@type": "Place", address: postal }, address: postal, geo, hasMap: company.map, location: place, areaServed: areas,
+    priceRange: company.priceRange, openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: company.hours.days, opens: company.hours.opens, closes: company.hours.closes },
+    brand: { "@type": "Brand", name: brand, logo: logo.url, slogan: tagline }, mainEntityOfPage: { "@id": `${siteUrl}/#webpage` },
+    founder: [founderRef(), ...people.filter((p) => p.name !== founder.name).map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.role }))],
     contactPoint: contactPoints, knowsAbout: services.map((s) => s.name),
     hasOfferCatalog: {
       "@type": "OfferCatalog", name: `${brand} services`,
@@ -73,15 +86,6 @@ export const siteNodes = (services: Service[]): Node[] => [
       { "@type": "Organization", "@id": "https://labs.setups.works/#org", name: "Setups Works Lab", url: "https://labs.setups.works" },
       { "@type": "Organization", "@id": "https://naazhi.app/#organization", name: "Naazhi", url: "https://naazhi.app" },
     ],
-  },
-  {
-    "@type": ["LocalBusiness", "ProfessionalService"], "@id": ids.local, name: brand, url: siteUrl, logo, image: `${siteUrl}${shareImage.url}`,
-    alternateName: company.alternateName, slogan: tagline, description, email, telephone: phone, foundingDate: company.foundingDate, priceRange: company.priceRange, address: postal, areaServed: areas, hasMap: company.map, sameAs: company.sameAs,
-    geo, location: place, contactPoint: contactPoints, founder: { "@id": ids.founder }, knowsAbout: services.map((s) => s.name), publicAccess: true, mainEntityOfPage: { "@id": `${siteUrl}/#webpage` },
-    makesOffer: services.map((s) => ({ "@type": "Offer", itemOffered: { "@id": `${siteUrl}/services/${s.slug}#service` } })),
-    identifier: { "@type": "PropertyValue", propertyID: "Google Knowledge Graph ID", value: "/g/11sddpx3pp" },
-    openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: company.hours.days, opens: company.hours.opens, closes: company.hours.closes },
-    parentOrganization: { "@id": ids.org },
   },
   { "@type": "WebSite", "@id": ids.site, name: brand, url: siteUrl, description, inLanguage: "en", publisher: { "@id": ids.org } },
 ];
@@ -133,7 +137,7 @@ export const teamNodes = (): Node[] => [
 export function founderNode(): Node {
   const person = people.find((p) => p.name === founder.name)!;
   return {
-    "@type": "Person", "@id": ids.founder, name: founder.name, alternateName: founder.alternateName, jobTitle: [person.role, ...titles], description: person.bio,
+    "@type": "Person", "@id": ids.founder, name: founder.name, alternateName: founder.alternateName, identifier: identifiers(founder), jobTitle: [person.role, ...titles], description: person.bio,
     birthPlace: { "@type": "Place", name: birthPlace }, knowsLanguage: languages,
     hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: `${education.degree}, ${education.field}`, recognizedBy: { "@type": "CollegeOrUniversity", name: founder.alumniOf.name } },
     url: `${siteUrl}${profilePath}`, mainEntityOfPage: `${siteUrl}${profilePath}`, givenName: "Nitheesh", familyName: "Rajendran", worksFor: { "@id": ids.org },

@@ -3,7 +3,7 @@ import { AppLink } from "@/components/ui/AppLink";
 import { Logo } from "@/components/ui/Logo";
 import { getCatalog } from "@/lib/content/catalog";
 import type { Catalog } from "@/lib/content/catalog";
-import { brand, description, email, github, mailto, nav, phone, playStore } from "@/data/site";
+import { brand, description, email, github, mailto, nav, phone, playStore, socials } from "@/data/site";
 
 const columnsOf = ({ products, services }: Catalog) => [
   { title: "Products", links: products.map((p) => ({ label: p.name, href: `/products/${p.slug}` })) },
@@ -25,6 +25,9 @@ export async function Footer() {
           <li><AppLink href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</AppLink></li>
           <li><AppLink href={github}>GitHub</AppLink></li>
           <li><AppLink href={playStore}>Google Play</AppLink></li>
+          {socials.map(([label, url]) => (
+            <li key={label}><AppLink href={url}>{label}</AppLink></li>
+          ))}
         </ul>
       </div>
       {columns.map((c) => (

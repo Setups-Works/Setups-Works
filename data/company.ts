@@ -1,5 +1,5 @@
 // Company facts used in search engine data. Keep the address the same as the Google Business Profile.
-import { github, playStore } from "@/data/site";
+import { github, playStore, socials } from "@/data/site";
 
 export const company = {
   foundingDate: "2020-06-20",
@@ -10,12 +10,13 @@ export const company = {
   areaServed: ["Chennai", "Tamil Nadu", "India", "Worldwide"],
   alternateName: ["SetupsWorks", "setups.works"],
   map: "https://maps.google.com/?cid=12795956607791697816",
-  wikidata: "https://www.wikidata.org/wiki/Q140500419",
+  wikidataId: "Q140500419",
+  knowledgeGraphId: "/g/11sddpx3pp",
+  // tells this company apart from others with a similar name
+  summary: "Indian product and software services company in Gummidipoondi, Tamil Nadu, founded in 2020 by Nitheesh Rajendran.",
   // the company's own profiles only: a founder's personal links belong on the founder
   sameAs: [
-    "https://x.com/setupsworks",
-    "https://linkedin.com/company/setups-works",
-    "https://instagram.com/setups.works",
+    ...socials.map(([, url]) => url),
     github,
     playStore,
     "https://open.spotify.com/show/033X7FZ7Z2eoDwq5wj60y9",
@@ -32,11 +33,19 @@ export const company = {
 export const founder = {
   name: "Nitheesh Rajendran",
   alternateName: ["Nitheesh D R", "Nitheesh DR"],
+  wikidataId: "Q140500455",
+  knowledgeGraphId: "/g/11mvs7d_hp",
   alumniOf: {
     name: "Vels Institute of Science, Technology & Advanced Studies",
     sameAs: ["https://www.wikidata.org/wiki/Q7919327"],
   },
+  website: "https://nitheeshdr.in",
   sameAs: [
+    "https://nitheeshdr.in",
+    "https://www.instagram.com/nitheesh.rajendran/",
+    "https://x.com/nitheeshdr",
+    "https://dribbble.com/nitheeshdr",
+    "https://www.themoviedb.org/person/4802901",
     "https://www.linkedin.com/in/nitheeshdr/",
     "https://github.com/nitheeshdr",
     "https://www.imdb.com/name/nm16304237/",

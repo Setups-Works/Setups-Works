@@ -1,4 +1,5 @@
 // The founder's profile page. The biography, skills, education and films come from the old website.
+import { founder } from "@/data/company";
 import type { Feature } from "@/types";
 
 export const profilePath = "/about/nitheesh-rajendran";
@@ -11,7 +12,10 @@ export const path: Feature[] = [
 ];
 
 export const profiles: [label: string, href: string][] = [
+  ["Website", founder.website],
+  ["Instagram", "https://www.instagram.com/nitheesh.rajendran/"],
   ["LinkedIn", "https://www.linkedin.com/in/nitheeshdr/"],
+  ["X", "https://x.com/nitheeshdr"],
   ["GitHub", "https://github.com/nitheeshdr"],
   ["YouTube", "https://www.youtube.com/@nitheeshrajendran"],
   ["IMDb", "https://www.imdb.com/name/nm16304237/"],
