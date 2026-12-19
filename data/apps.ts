@@ -37,6 +37,39 @@ export const apps: StoreApp[] = [
     source: "https://github.com/nitheeshdr/AI-Expense-Tracker-App",
   },
   {
+    slug: "getfoss",
+    name: "GetFoss",
+    color: "#e3f0ff",
+    accent: "#1670e6",
+    logo: "/apps/getfoss.png",
+    category: "App store",
+    summary: "A store for free and open-source apps. Browse by platform and download straight from each developer's GitHub release.",
+    packageId: "com.setupsworks.getfoss",
+    features: products.find((p) => p.slug === "getfoss")!.features,
+    productPage: "/products/getfoss",
+    source: "https://github.com/Setups-Works/getfoss",
+  },
+  {
+    slug: "openwidget-ai",
+    name: "OpenWidget AI",
+    color: "#e3eeff",
+    accent: "#0957d0",
+    logo: "/apps/openwidget-ai.png",
+    category: "Widget builder",
+    summary: "Describe a widget and the AI builds it, ready to pin to your home screen. Open source, with no login and no account.",
+    packageId: "com.setupsworks.openwidget",
+    features: [
+      { title: "Describe, then get a widget", text: "Type what you want, like a countdown to an exam with a checklist, and a working widget appears." },
+      { title: "Free templates", text: "Start from a template with no AI call at all." },
+      { title: "Home-screen widgets", text: "Pin any widget you make to the Android home screen." },
+      { title: "Chat assistant", text: "Ask questions in the same app." },
+      { title: "No login", text: "Every install gets an anonymous device ID, kept in the secure keychain." },
+      { title: "Pay your way", text: "A free plan, Pro, credit top-ups, or bring your own OpenAI, Anthropic or Groq key." },
+    ],
+    productPage: "/products/openwidget-ai",
+    source: "https://github.com/nitheeshdr/openwidget-ai",
+  },
+  {
     slug: "kids-word-puzzle",
     name: "Kids Word Puzzle",
     color: "#ffeccd",
@@ -70,11 +103,14 @@ export const apps: StoreApp[] = [
   },
 ];
 
+/** The apps that are open source, shown on the Open Source page. */
+export const openSourceSlugs = ["getfoss", "openwidget-ai"];
+
 export const appHref = (app: StoreApp) => `/apps/${app.slug}`;
 
 // the main colour of each app logo, used for its card
 export const appColorOf = (app: StoreApp) => app.accent ?? appColors[app.slug] ?? "#444";
 
 export const appColors: Record<string, string> = {
-  naazhi: "#23543e", "ai-expense-tracker": "#1b1b1d", "kids-word-puzzle": "#d68f00", "ultimate-maths-quiz": "#3590ee",
+  naazhi: "#23543e", getfoss: "#1670e6", "openwidget-ai": "#0957d0", "ai-expense-tracker": "#1b1b1d", "kids-word-puzzle": "#d68f00", "ultimate-maths-quiz": "#3590ee",
 };

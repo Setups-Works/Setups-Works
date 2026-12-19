@@ -29,6 +29,7 @@ export const workAreas: WorkArea[] = [
   fromProduct("getfoss"),
   fromProduct("growth"),
   fromProduct("lab"),
+  fromProduct("openwidget-ai"),
   { id: expense.slug, name: expense.name, category: `Android app · ${expense.category}`, summary: expense.summary, color: expense.color, logo: expense.logo, platforms: ["Android"], href: `/apps/${expense.slug}` },
   { id: "medical-erp", name: "Medical ERP", category: "New product", summary: "Our new ERP for medical practices, built from scratch. Interns join at the start, when the first modules are being shaped.", color: "#e0f7f4", icon: "layers", platforms: [], href: "/products" },
   { id: "services", name: "Client projects", category: "Services", summary: "Web, mobile and AI software we build for businesses, from first call to launch.", color: "#efeaff", icon: "code", platforms: ["Web", "Mobile", "AI"], href: "/services" },

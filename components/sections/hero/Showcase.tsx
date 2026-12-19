@@ -14,7 +14,7 @@ export function Showcase() {
             eyebrow="PRODUCTS AND APPS"
             title={["Products we", { text: "design, build and", color: "var(--red)" }, "run ourselves."]}
             titleStart="top 70%"
-            body="Naazhi, GetFoss, Growth and Setups Works Lab, alongside our Android apps on Google Play."
+            body="Naazhi, GetFoss and Growth, alongside our Android apps including OpenWidget AI."
             bodyStagger={0.035}
           />
           <CtaButtons actions={[{ label: "All products", href: "/products" }, { label: "Play Store apps", href: "/apps" }]} delay={0.5} />

@@ -87,6 +87,35 @@ export const products: Product[] = [
     actions: [{ label: "Source on GitHub", href: "https://github.com/Setups-Works/growth" }],
   },
   {
+    slug: "openwidget-ai",
+    banner: {
+      headline: ["Describe a widget,", "the AI builds it."],
+      color: "#0957d0",
+      image: { src: "/products/openwidget-shot.jpg", alt: "OpenWidget AI on a phone, creating a widget from a short description" },
+    },
+    name: "OpenWidget AI",
+    color: "#e3eeff",
+    logo: "/apps/openwidget-ai.png",
+    category: "Android widget builder",
+    tagline: "Describe a widget, the AI builds it.",
+    summary:
+      "An open-source Android app where you describe a widget and the AI builds it, ready to pin to your home screen, with a built-in chat assistant. No login, no account.",
+    platforms: ["Android"],
+    features: [
+      { title: "Describe, then get a widget", text: "Type what you want, like a countdown to an exam with a checklist, and a working widget appears." },
+      { title: "Free templates", text: "Start from a template with no AI call at all." },
+      { title: "Home-screen widgets", text: "Pin any widget you make to the Android home screen." },
+      { title: "Safe by design", text: "Widgets are JSON, not code, so a prompt can never run code on your phone." },
+      { title: "No login", text: "Every install gets an anonymous device ID, kept in the secure keychain." },
+      { title: "Pay your way", text: "A free plan, Pro, credit top-ups, or bring your own OpenAI, Anthropic or Groq key." },
+    ],
+    stack: ["Expo / React Native", "Next.js", "MongoDB", "Jetpack Compose"],
+    actions: [
+      { label: "See the app page", href: "/apps/openwidget-ai" },
+      { label: "Source on GitHub", href: "https://github.com/nitheeshdr/openwidget-ai" },
+    ],
+  },
+  {
     slug: "lab",
     banner: {
       headline: ["Practise, run code", "and get unstuck."],

@@ -40,7 +40,7 @@ export const schemas: Record<Kind, Schema> = {
       { key: "learn", label: "What you will learn", type: "pairs", pair: feature, hint: "One per line: Title | description" },
       { key: "weeks", label: "The four weeks", type: "pairs", pair: feature, hint: "One per line: Title | description, in order" },
       list("outcomes", "What you hand over"),
-      { key: "products", label: "Products you will work on", type: "pairs", pair: ["id", "work"], hint: "One per line: product id | what you do. Ids: naazhi, growth, lab, getfoss, medical-erp, ai-expense-tracker." },
+      { key: "products", label: "Products you will work on", type: "pairs", pair: ["id", "work"], hint: "One per line: product id | what you do. Ids: naazhi, growth, lab, openwidget-ai, getfoss, medical-erp, ai-expense-tracker." },
       { key: "faqs", label: "Questions and answers", type: "pairs", pair: ["q", "a"], tuple: true, hint: "One per line: Question | answer" },
     ],
   },

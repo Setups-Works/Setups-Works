@@ -22,7 +22,7 @@ export async function ProductShowcase() {
       cards={cards}
       tag={<><b><Icon name="layers" /> Setups Works</b> — Our own products</>}
       lines={["Software we make,", { text: "Run by ourselves", words: { Run: { node: <><span className="swash">R</span>un</> } } }]}
-      intro="A workspace, an open-source app store, analytics for online stores and a coding practice lab."
+      intro="A workspace, an open-source app store, analytics for online stores, a coding practice lab and an AI widget builder."
       cursors={["Work", "Practice"]}
     />
   );

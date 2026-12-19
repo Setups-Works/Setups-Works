@@ -8,7 +8,7 @@ import { brand, description, email, github, mailto, nav, phone, playStore, socia
 const columnsOf = ({ products, services }: Catalog) => [
   { title: "Products", links: products.map((p) => ({ label: p.name, href: `/products/${p.slug}` })) },
   { title: "Services", links: services.slice(0, 6).map((s) => ({ label: s.name, href: `/services/${s.slug}` })) },
-  { title: "Company", links: [...nav, { label: "Team", href: "/team" }, { label: "Blog", href: "/blog" }, { label: "Start a project", href: "/start-project" }] },
+  { title: "Company", links: [...nav, { label: "Careers", href: "/careers" }, { label: "Team", href: "/team" }, { label: "Blog", href: "/blog" }, { label: "Start a project", href: "/start-project" }] },
 ];
 
 export async function Footer() {

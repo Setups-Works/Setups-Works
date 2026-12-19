@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...group(1, [""]),
     ...group(0.9, ["/services", "/products", "/start-project", ...services.map((s) => `/services/${s.slug}`), ...products.map((p) => `/products/${p.slug}`)]),
-    ...group(0.8, ["/apps", "/projects", "/about", "/contact", "/careers", ...apps.map((a) => `/apps/${a.slug}`), ...projects.map((p) => `/projects/${p.slug}`), ...roles.map((r) => `/careers/${r.slug}`)]),
+    ...group(0.8, ["/apps", "/open-source", "/projects", "/about", "/contact", "/careers", ...apps.map((a) => `/apps/${a.slug}`), ...projects.map((p) => `/projects/${p.slug}`), ...roles.map((r) => `/careers/${r.slug}`)]),
     ...group(0.6, ["/about/nitheesh-rajendran", "/team"]).map((page) => ({ ...page, images: [...page.images, photo, ...(page.url.endsWith(profilePath) ? films.map((f) => `${siteUrl}${f.poster}`) : [])] })),
     ...group(0.6, ["/blog"]),
     ...posts.map((p) => ({ url: `${siteUrl}/blog/${p.slug}`, priority: 0.6, lastModified: p.updatedAt, images: picture(`/blog/${p.slug}`) })),

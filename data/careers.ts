@@ -102,6 +102,7 @@ export const roles: Role[] = [
       { id: "naazhi", work: "Build features across the web app and the services behind it." },
       { id: "growth", work: "Add dashboards and reports for store owners." },
       { id: "lab", work: "Work on the coding workspace and the AI mentor." },
+      { id: "openwidget-ai", work: "Work on the Android app and the AI that builds widgets." },
       { id: "getfoss", work: "Improve the catalog, search and GitHub-powered listings." },
       { id: "medical-erp", work: "Help build the first modules of the new ERP." },
     ],

@@ -18,17 +18,19 @@ const chevron = (d: string) => (
  */
 export function ProductSpotlight() {
   const { products } = useCatalog();
+  // OpenWidget AI comes first, straight after the hero cards
+  const slides = [...products].sort((a, b) => Number(b.slug === "openwidget-ai") - Number(a.slug === "openwidget-ai")).map((p) => ({ ...p, href: `/products/${p.slug}` }));
   const [index, setIndex] = useState(0);
-  const product = products[index];
+  const product = slides[index];
   const { headline, color, image } = product.banner;
 
   // Buttons scroll to the slide, so the scroll position stays the one thing that picks it.
   const go = (i: number) => {
-    const next = (i + products.length) % products.length;
+    const next = (i + slides.length) % slides.length;
     const el = ref.current!;
     if (reduced()) return setIndex(next);
     const range = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + ((next + 0.5) / products.length) * range, behavior: "smooth" });
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + ((next + 0.5) / slides.length) * range, behavior: "smooth" });
   };
 
   // The animated boxes are never keyed, so changing slide does not replace what GSAP holds.
@@ -37,7 +39,7 @@ export function ProductSpotlight() {
     ScrollTrigger.create({
       trigger: el, start: "top top", end: "bottom bottom",
       onUpdate: ({ progress }) => {
-        const at = Math.min(products.length - 0.001, progress * products.length);
+        const at = Math.min(slides.length - 0.001, progress * slides.length);
         setIndex(Math.floor(at));
         el.style.setProperty("--fill", String(at % 1));
       },
@@ -61,7 +63,7 @@ export function ProductSpotlight() {
   return (
     <section
       ref={ref} className="spot" id="products" aria-roledescription="carousel" aria-label="Our products"
-      style={{ "--panel": color, "--slides": products.length } as CSSProperties}
+      style={{ "--panel": color, "--slides": slides.length } as CSSProperties}
     >
       <div className="screen spot-sticky">
         <div className="stage">
@@ -76,7 +78,7 @@ export function ProductSpotlight() {
           <div className="spot-panel">
             <div className="spot-marks" aria-hidden="true"><i /><i /></div>
             <div className="spot-dots">
-              {products.map((p, i) => (
+              {slides.map((p, i) => (
                 <button key={p.slug} type="button" aria-label={p.name} aria-pressed={i === index} onClick={() => go(i)} />
               ))}
             </div>
@@ -89,7 +91,7 @@ export function ProductSpotlight() {
               </div>
             </div>
 
-            <AppLink className="spot-open" href={`/products/${product.slug}`}>View {product.name}</AppLink>
+            <AppLink className="spot-open" href={product.href}>View {product.name}</AppLink>
             <div className="spot-arrows">
               <button type="button" className="round" aria-label="Previous product" onClick={() => go(index - 1)}>{chevron("M15 5l-7 7 7 7")}</button>
               <button type="button" className="round" aria-label="Next product" onClick={() => go(index + 1)}>{chevron("M9 5l7 7-7 7")}</button>

@@ -114,8 +114,9 @@ export function CardFan({ id, light, tag, lines, intro, cursors, cards, heading 
           }}
         >
           {cards.map((c, i) => {
-            // -2 … 2, with the active card at 0
-            const slot = ((i - active + cards.length + 2) % cards.length) - 2;
+            // -2 … 2 for five cards (-1 … 1 for three), with the active card at 0
+            const half = Math.floor(cards.length / 2);
+            const slot = ((i - active + cards.length + half) % cards.length) - half;
             const far = Math.abs(slot);
             const at = slot + (drag ?? 0); // position while following the pointer
             const away = Math.abs(at);

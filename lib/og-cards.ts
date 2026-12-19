@@ -53,6 +53,7 @@ export const cards: Record<string, Card> = {
   "/": light("PRODUCTS AND SOFTWARE SERVICES", ["We build software", "that works."], [...productFan, appFan[1]], ["Our products", blue], ["Our apps", "#2a855a"]),
   "/products": light("OUR OWN PRODUCTS", ["Software we make,", "run by ourselves"], productFan, ["Work", "#2f9c95"], ["Practice", "#ef5f6b"]),
   "/apps": light("ON GOOGLE PLAY", ["Apps for your day,", "right in your pocket"], appFan, ["Android", "#2f9c95"], ["Google Play", "#ef5f6b"]),
+  "/open-source": light("SETUPS WORKS OPENSOURCE", ["Free to read,", "use and improve"], appFan.filter((a) => ["GetFoss", "OpenWidget AI"].includes(a.name)), ["GetFoss", "#1670e6"], ["OpenWidget AI", "#0957d0"]),
   "/services": light("HOW WE CAN HELP", ["Services for", "your business"], serviceFan, [`${services.length} services`, blue], ["one team", rust]),
   "/projects": light("CLIENT WORK", ["Every business", "has its own story"], projectFan, ["projects", blue], ["clients", rust]),
   "/team": light("OUR TEAM", ["The people", "behind the work"], peopleFan, ["founders", blue], ["builders", rust]),
