@@ -5,7 +5,7 @@ import { birthPlace, education, films, knowsAbout, languages, profilePath, skill
 import { people } from "@/data/people";
 import type { Service } from "@/types";
 import { cardImage } from "@/lib/og-cards";
-import { brand, description, email, phone, siteUrl, tagline } from "@/data/site";
+import { brand, description, email, github, phone, siteUrl, tagline } from "@/data/site";
 
 type Node = Record<string, unknown>;
 
@@ -63,6 +63,17 @@ const identifiers = ({ wikidataId, knowledgeGraphId }: { wikidataId: string; kno
 ];
 
 /** The founder wherever the company names them, enough to identify them on any page. */
+const getfossId = "https://getfoss.space/#organization";
+
+/** GetFoss as its own organization, owned by Setups Works and founded by the same person. */
+const getfossNode = (): Node => ({
+  "@type": "Organization", "@id": getfossId, name: "GetFoss", url: "https://getfoss.space", logo: `${siteUrl}/products/getfoss.png`,
+  description: "A catalog of free and open-source apps for Android, iOS, Windows, macOS, Linux and the web. Every download comes from the developer's own GitHub release.",
+  slogan: "Free and open-source apps, in one store.", parentOrganization: { "@id": ids.org }, founder: { "@id": ids.founder },
+  foundingLocation: { "@type": "Place", address: postal }, areaServed: "Worldwide", knowsAbout: ["Open-source software", "Android apps", "FOSS"],
+  sameAs: ["https://github.com/Setups-Works/getfoss", github],
+});
+
 const founderRef = () => ({ "@type": "Person", "@id": ids.founder, name: founder.name, alternateName: founder.alternateName, url: `${siteUrl}${profilePath}`, sameAs: founder.sameAs, identifier: identifiers(founder) });
 
 /**
@@ -85,8 +96,10 @@ export const siteNodes = (services: Service[]): Node[] => [
     subOrganization: [
       { "@type": "Organization", "@id": "https://labs.setups.works/#org", name: "Setups Works Lab", url: "https://labs.setups.works" },
       { "@type": "Organization", "@id": "https://naazhi.app/#organization", name: "Naazhi", url: "https://naazhi.app" },
+      { "@id": getfossId },
     ],
   },
+  getfossNode(),
   { "@type": "WebSite", "@id": ids.site, name: brand, url: siteUrl, description, inLanguage: "en", publisher: { "@id": ids.org } },
 ];
 
@@ -140,7 +153,7 @@ export function founderNode(): Node {
     "@type": "Person", "@id": ids.founder, name: founder.name, alternateName: founder.alternateName, identifier: identifiers(founder), jobTitle: [person.role, ...titles], description: person.bio,
     birthPlace: { "@type": "Place", name: birthPlace }, knowsLanguage: languages,
     hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: `${education.degree}, ${education.field}`, recognizedBy: { "@type": "CollegeOrUniversity", name: founder.alumniOf.name } },
-    url: `${siteUrl}${profilePath}`, mainEntityOfPage: `${siteUrl}${profilePath}`, givenName: "Nitheesh", familyName: "Rajendran", worksFor: { "@id": ids.org },
+    url: `${siteUrl}${profilePath}`, mainEntityOfPage: `${siteUrl}${profilePath}`, givenName: "Nitheesh", familyName: "Rajendran", worksFor: [{ "@id": ids.org }, { "@id": getfossId }],
     image: { "@type": "ImageObject", url: `${siteUrl}/founder-portrait.jpg`, width: 530, height: 640, caption: `${founder.name}, ${person.role} of ${brand}` },
     homeLocation: { "@type": "Place", name: person.place, address: { "@type": "PostalAddress", addressRegion: company.address.region, addressCountry: company.address.country } },
     knowsAbout: [...knowsAbout, ...skillGroups.flatMap(([, items]) => items)],
