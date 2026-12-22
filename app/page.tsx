@@ -5,6 +5,7 @@ import { ServiceCarousel } from "@/components/sections/catalog/ServiceCarousel";
 import { HeroShowcase } from "@/components/sections/hero/HeroShowcase";
 import { Among } from "@/components/sections/shared/Among";
 import { ClientStrip } from "@/components/sections/shared/ClientStrip";
+import { DesignSystem } from "@/components/sections/shared/DesignSystem";
 import { HostingPartner } from "@/components/sections/shared/HostingPartner";
 import { OfferDuo } from "@/components/sections/shared/OfferDuo";
 import { PosterBanner } from "@/components/sections/shared/PosterBanner";
@@ -32,6 +33,7 @@ export default function HomePage() {
       <ServiceCarousel />
       <AppShowcase />
       <ProjectStory />
+      <DesignSystem />
       <ProcessPlans title="How we work" steps={steps} />
       <Team />
       <PosterBanner />
